@@ -111,16 +111,6 @@ class GetGithubRepo200Response(BaseModel):
                 if _item_maintainers:
                     _items.append(_item_maintainers.to_dict())
             _dict['maintainers'] = _items
-        # set to None if collaborators (nullable) is None
-        # and model_fields_set contains the field
-        if self.collaborators is None and "collaborators" in self.model_fields_set:
-            _dict['collaborators'] = None
-
-        # set to None if latest_release (nullable) is None
-        # and model_fields_set contains the field
-        if self.latest_release is None and "latest_release" in self.model_fields_set:
-            _dict['latest_release'] = None
-
         return _dict
 
     @classmethod

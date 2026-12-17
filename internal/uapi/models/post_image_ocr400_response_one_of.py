@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class PostImageOcr400ResponseOneOf(BaseModel):
     """
-    PostImageOcr400ResponseOneOf
+    缺少图片来源
     """ # noqa: E501
     code: Optional[StrictStr] = None
     message: Optional[StrictStr] = None

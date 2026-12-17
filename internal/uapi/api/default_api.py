@@ -19,6 +19,8 @@ from typing_extensions import Annotated
 from pydantic import Field
 from typing_extensions import Annotated
 from uapi.models.get_search_engines200_response import GetSearchEngines200Response
+from uapi.models.post_execution_run200_response import PostExecutionRun200Response
+from uapi.models.post_execution_run_request import PostExecutionRunRequest
 from uapi.models.post_search_aggregate200_response import PostSearchAggregate200Response
 from uapi.models.post_search_aggregate_request import PostSearchAggregateRequest
 from uapi.models.post_sensitive_word_analyze200_response import PostSensitiveWordAnalyze200Response
@@ -558,6 +560,292 @@ class DefaultApi:
 
 
     @validate_call
+    def post_execution_run(
+        self,
+        post_execution_run_request: Annotated[PostExecutionRunRequest, Field(description="包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> PostExecutionRun200Response:
+        """在线运行代码
+
+        想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。  ## 功能概述 提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（`stdout`）、标准错误（`stderr`）以及程序的运行耗时和退出状态。  **灵活的输入控制** 你可以通过 `stdin` 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。  **安全受控的网络策略** 代码默认在断网的封闭环境下运行（`offline` 模式）。如果用户的代码需要拉取外部数据，你可以开启 `public` 模式，并严格限制允许访问的公网主机（如 `api.github.com`）和端口，从根源上杜绝恶意网络探测；也可以使用 `internal` 模式自由访问网络。  **第三方库运行包** 通过 `packs` 参数可以为代码加载常用第三方库（如 Python 的 `requests`、Node 的 `axios` 等），开箱即用，无需安装。  ## 使用须知 > [!IMPORTANT] > 接口返回 HTTP `200` 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 `status` 字段来判断结果（`success` 为成功，其余可能为 `compile_error`、`runtime_error` 或 `timeout`）。  **容量限制**： - 传入的源代码（`code`）以及标准输入（`stdin`）最大均不可超过 65536 字节（按 UTF-8 编码计算）。 - 执行超时时间最高可设置为 30000 毫秒（30秒）。
+
+        :param post_execution_run_request: 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。 (required)
+        :type post_execution_run_request: PostExecutionRunRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._post_execution_run_serialize(
+            post_execution_run_request=post_execution_run_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PostExecutionRun200Response",
+            '400': "PostExecutionRun400Response",
+            '413': "PostExecutionRun413Response",
+            '503': "PostExecutionRun503Response",
+            '504': "PostExecutionRun504Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def post_execution_run_with_http_info(
+        self,
+        post_execution_run_request: Annotated[PostExecutionRunRequest, Field(description="包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[PostExecutionRun200Response]:
+        """在线运行代码
+
+        想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。  ## 功能概述 提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（`stdout`）、标准错误（`stderr`）以及程序的运行耗时和退出状态。  **灵活的输入控制** 你可以通过 `stdin` 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。  **安全受控的网络策略** 代码默认在断网的封闭环境下运行（`offline` 模式）。如果用户的代码需要拉取外部数据，你可以开启 `public` 模式，并严格限制允许访问的公网主机（如 `api.github.com`）和端口，从根源上杜绝恶意网络探测；也可以使用 `internal` 模式自由访问网络。  **第三方库运行包** 通过 `packs` 参数可以为代码加载常用第三方库（如 Python 的 `requests`、Node 的 `axios` 等），开箱即用，无需安装。  ## 使用须知 > [!IMPORTANT] > 接口返回 HTTP `200` 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 `status` 字段来判断结果（`success` 为成功，其余可能为 `compile_error`、`runtime_error` 或 `timeout`）。  **容量限制**： - 传入的源代码（`code`）以及标准输入（`stdin`）最大均不可超过 65536 字节（按 UTF-8 编码计算）。 - 执行超时时间最高可设置为 30000 毫秒（30秒）。
+
+        :param post_execution_run_request: 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。 (required)
+        :type post_execution_run_request: PostExecutionRunRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._post_execution_run_serialize(
+            post_execution_run_request=post_execution_run_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PostExecutionRun200Response",
+            '400': "PostExecutionRun400Response",
+            '413': "PostExecutionRun413Response",
+            '503': "PostExecutionRun503Response",
+            '504': "PostExecutionRun504Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def post_execution_run_without_preload_content(
+        self,
+        post_execution_run_request: Annotated[PostExecutionRunRequest, Field(description="包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """在线运行代码
+
+        想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。  ## 功能概述 提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（`stdout`）、标准错误（`stderr`）以及程序的运行耗时和退出状态。  **灵活的输入控制** 你可以通过 `stdin` 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。  **安全受控的网络策略** 代码默认在断网的封闭环境下运行（`offline` 模式）。如果用户的代码需要拉取外部数据，你可以开启 `public` 模式，并严格限制允许访问的公网主机（如 `api.github.com`）和端口，从根源上杜绝恶意网络探测；也可以使用 `internal` 模式自由访问网络。  **第三方库运行包** 通过 `packs` 参数可以为代码加载常用第三方库（如 Python 的 `requests`、Node 的 `axios` 等），开箱即用，无需安装。  ## 使用须知 > [!IMPORTANT] > 接口返回 HTTP `200` 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 `status` 字段来判断结果（`success` 为成功，其余可能为 `compile_error`、`runtime_error` 或 `timeout`）。  **容量限制**： - 传入的源代码（`code`）以及标准输入（`stdin`）最大均不可超过 65536 字节（按 UTF-8 编码计算）。 - 执行超时时间最高可设置为 30000 毫秒（30秒）。
+
+        :param post_execution_run_request: 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。 (required)
+        :type post_execution_run_request: PostExecutionRunRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._post_execution_run_serialize(
+            post_execution_run_request=post_execution_run_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PostExecutionRun200Response",
+            '400': "PostExecutionRun400Response",
+            '413': "PostExecutionRun413Response",
+            '503': "PostExecutionRun503Response",
+            '504': "PostExecutionRun504Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _post_execution_run_serialize(
+        self,
+        post_execution_run_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if post_execution_run_request is not None:
+            _body_params = post_execution_run_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/execution/run',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def post_search_aggregate(
         self,
         post_search_aggregate_request: PostSearchAggregateRequest,
@@ -578,7 +866,7 @@ class DefaultApi:
 
         想在你的应用中集成搜索功能？这个接口可以帮你轻松实现实时网页搜索。  ## 功能概述  UAPI Pro Search 可以根据查询内容返回更相关的搜索结果。你可以用它搜索任何关键词，也可以限定在特定网站或特定文件类型中搜索。  - **实时网页搜索**: 毫秒级响应，快速返回搜索结果 - **智能排序**: 根据查询内容返回更相关的结果 - **时间排序**: 支持按发布时间排序，获取最新内容 - **时间范围过滤**: 支持按天/周/月/年过滤结果 - **站内搜索**: 支持 `site:` 操作符，在指定网站内搜索 - **文件类型过滤**: 支持 `filetype:` 操作符，快速找到 PDF、Word 等特定格式文件       
 
-        :param post_search_aggregate_request:  (required)
+        :param post_search_aggregate_request: (required)
         :type post_search_aggregate_request: PostSearchAggregateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -649,7 +937,7 @@ class DefaultApi:
 
         想在你的应用中集成搜索功能？这个接口可以帮你轻松实现实时网页搜索。  ## 功能概述  UAPI Pro Search 可以根据查询内容返回更相关的搜索结果。你可以用它搜索任何关键词，也可以限定在特定网站或特定文件类型中搜索。  - **实时网页搜索**: 毫秒级响应，快速返回搜索结果 - **智能排序**: 根据查询内容返回更相关的结果 - **时间排序**: 支持按发布时间排序，获取最新内容 - **时间范围过滤**: 支持按天/周/月/年过滤结果 - **站内搜索**: 支持 `site:` 操作符，在指定网站内搜索 - **文件类型过滤**: 支持 `filetype:` 操作符，快速找到 PDF、Word 等特定格式文件       
 
-        :param post_search_aggregate_request:  (required)
+        :param post_search_aggregate_request: (required)
         :type post_search_aggregate_request: PostSearchAggregateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -720,7 +1008,7 @@ class DefaultApi:
 
         想在你的应用中集成搜索功能？这个接口可以帮你轻松实现实时网页搜索。  ## 功能概述  UAPI Pro Search 可以根据查询内容返回更相关的搜索结果。你可以用它搜索任何关键词，也可以限定在特定网站或特定文件类型中搜索。  - **实时网页搜索**: 毫秒级响应，快速返回搜索结果 - **智能排序**: 根据查询内容返回更相关的结果 - **时间排序**: 支持按发布时间排序，获取最新内容 - **时间范围过滤**: 支持按天/周/月/年过滤结果 - **站内搜索**: 支持 `site:` 操作符，在指定网站内搜索 - **文件类型过滤**: 支持 `filetype:` 操作符，快速找到 PDF、Word 等特定格式文件       
 
-        :param post_search_aggregate_request:  (required)
+        :param post_search_aggregate_request: (required)
         :type post_search_aggregate_request: PostSearchAggregateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -845,7 +1133,7 @@ class DefaultApi:
     @validate_call
     def post_sensitive_word_analyze(
         self,
-        post_sensitive_word_analyze_request: Annotated[PostSensitiveWordAnalyzeRequest, Field(description="包含待检测关键词列表 `keywords` 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。")],
+        post_sensitive_word_analyze_request: Annotated[PostSensitiveWordAnalyzeRequest, Field(description="包含待检测关键词 `keyword` 的 JSON 对象。最长 1,000 字符。")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -861,9 +1149,9 @@ class DefaultApi:
     ) -> PostSensitiveWordAnalyze200Response:
         """分析敏感词
 
-        分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 `label` 字段，明确区分 `sensitive` 与 `normal`。 - **分类清晰**: 返回 `category` 字段，用于标识具体风险类别。 - **置信度输出**: 返回 `confidence` 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | `results` | array | 分析结果对象的数组。 | | `results[].k` | string | 您在请求中提供的原始关键词。 | | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 | | `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)。 | | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 | | `total` | integer | 本次请求成功分析的关键词总数。 |       
+        分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 `label` 字段，明确区分 `sensitive` 与 `normal`。 - **分类清晰**: 返回 `category` 字段，用于标识具体风险类别。 - **置信度输出**: 返回 `confidence` 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | `results` | array | 分析结果对象的数组。 | | `results[].k` | string | 您在请求中提供的原始关键词。 | | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 | | `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)、`political`(政治敏感)。 | | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 | | `total` | integer | 本次请求成功分析的关键词总数。 |       
 
-        :param post_sensitive_word_analyze_request: 包含待检测关键词列表 `keywords` 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。 (required)
+        :param post_sensitive_word_analyze_request: 包含待检测关键词 `keyword` 的 JSON 对象。最长 1,000 字符。 (required)
         :type post_sensitive_word_analyze_request: PostSensitiveWordAnalyzeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -915,7 +1203,7 @@ class DefaultApi:
     @validate_call
     def post_sensitive_word_analyze_with_http_info(
         self,
-        post_sensitive_word_analyze_request: Annotated[PostSensitiveWordAnalyzeRequest, Field(description="包含待检测关键词列表 `keywords` 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。")],
+        post_sensitive_word_analyze_request: Annotated[PostSensitiveWordAnalyzeRequest, Field(description="包含待检测关键词 `keyword` 的 JSON 对象。最长 1,000 字符。")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -931,9 +1219,9 @@ class DefaultApi:
     ) -> ApiResponse[PostSensitiveWordAnalyze200Response]:
         """分析敏感词
 
-        分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 `label` 字段，明确区分 `sensitive` 与 `normal`。 - **分类清晰**: 返回 `category` 字段，用于标识具体风险类别。 - **置信度输出**: 返回 `confidence` 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | `results` | array | 分析结果对象的数组。 | | `results[].k` | string | 您在请求中提供的原始关键词。 | | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 | | `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)。 | | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 | | `total` | integer | 本次请求成功分析的关键词总数。 |       
+        分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 `label` 字段，明确区分 `sensitive` 与 `normal`。 - **分类清晰**: 返回 `category` 字段，用于标识具体风险类别。 - **置信度输出**: 返回 `confidence` 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | `results` | array | 分析结果对象的数组。 | | `results[].k` | string | 您在请求中提供的原始关键词。 | | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 | | `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)、`political`(政治敏感)。 | | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 | | `total` | integer | 本次请求成功分析的关键词总数。 |       
 
-        :param post_sensitive_word_analyze_request: 包含待检测关键词列表 `keywords` 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。 (required)
+        :param post_sensitive_word_analyze_request: 包含待检测关键词 `keyword` 的 JSON 对象。最长 1,000 字符。 (required)
         :type post_sensitive_word_analyze_request: PostSensitiveWordAnalyzeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -985,7 +1273,7 @@ class DefaultApi:
     @validate_call
     def post_sensitive_word_analyze_without_preload_content(
         self,
-        post_sensitive_word_analyze_request: Annotated[PostSensitiveWordAnalyzeRequest, Field(description="包含待检测关键词列表 `keywords` 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。")],
+        post_sensitive_word_analyze_request: Annotated[PostSensitiveWordAnalyzeRequest, Field(description="包含待检测关键词 `keyword` 的 JSON 对象。最长 1,000 字符。")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1001,9 +1289,9 @@ class DefaultApi:
     ) -> RESTResponseType:
         """分析敏感词
 
-        分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 `label` 字段，明确区分 `sensitive` 与 `normal`。 - **分类清晰**: 返回 `category` 字段，用于标识具体风险类别。 - **置信度输出**: 返回 `confidence` 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | `results` | array | 分析结果对象的数组。 | | `results[].k` | string | 您在请求中提供的原始关键词。 | | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 | | `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)。 | | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 | | `total` | integer | 本次请求成功分析的关键词总数。 |       
+        分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 `label` 字段，明确区分 `sensitive` 与 `normal`。 - **分类清晰**: 返回 `category` 字段，用于标识具体风险类别。 - **置信度输出**: 返回 `confidence` 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | `results` | array | 分析结果对象的数组。 | | `results[].k` | string | 您在请求中提供的原始关键词。 | | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 | | `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)、`political`(政治敏感)。 | | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 | | `total` | integer | 本次请求成功分析的关键词总数。 |       
 
-        :param post_sensitive_word_analyze_request: 包含待检测关键词列表 `keywords` 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。 (required)
+        :param post_sensitive_word_analyze_request: 包含待检测关键词 `keyword` 的 JSON 对象。最长 1,000 字符。 (required)
         :type post_sensitive_word_analyze_request: PostSensitiveWordAnalyzeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1180,6 +1468,7 @@ class DefaultApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PostSensitiveWordQuickCheck200Response",
             '400': "PostTextAnalyze400Response",
+            '413': "PostSensitiveWordQuickCheck413Response",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1248,6 +1537,7 @@ class DefaultApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PostSensitiveWordQuickCheck200Response",
             '400': "PostTextAnalyze400Response",
+            '413': "PostSensitiveWordQuickCheck413Response",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1316,6 +1606,7 @@ class DefaultApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PostSensitiveWordQuickCheck200Response",
             '400': "PostTextAnalyze400Response",
+            '413': "PostSensitiveWordQuickCheck413Response",
         }
         response_data = self.api_client.call_api(
             *_param,

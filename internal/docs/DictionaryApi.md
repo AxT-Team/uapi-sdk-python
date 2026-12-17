@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**get_dictionary_audio**](DictionaryApi.md#get_dictionary_audio) | **GET** /dictionary/audio | 单词发音
 [**get_dictionary_lookup**](DictionaryApi.md#get_dictionary_lookup) | **GET** /dictionary/lookup | 单词查询
+[**get_dictionary_suggest**](DictionaryApi.md#get_dictionary_suggest) | **GET** /dictionary/suggest | 词典推荐语
 
 
 # **get_dictionary_audio**
@@ -88,7 +89,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_dictionary_lookup**
-> GetDictionaryLookup200Response get_dictionary_lookup(word, lang=lang)
+> GetDictionaryLookup200Response get_dictionary_lookup(word, lang=lang, engine=engine)
 
 单词查询
 
@@ -127,10 +128,11 @@ with uapi.ApiClient(configuration) as api_client:
     api_instance = uapi.DictionaryApi(api_client)
     word = 'present' # str | 要查询的英文单词，长度不超过 64 个字符。
     lang = en # str | 目标语种。目前仅支持 en（默认）。 (optional) (default to en)
+    engine = 'engine_example' # str | 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 (optional)
 
     try:
         # 单词查询
-        api_response = api_instance.get_dictionary_lookup(word, lang=lang)
+        api_response = api_instance.get_dictionary_lookup(word, lang=lang, engine=engine)
         print("The response of DictionaryApi->get_dictionary_lookup:\n")
         pprint(api_response)
     except Exception as e:
@@ -146,6 +148,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **word** | **str**| 要查询的英文单词，长度不超过 64 个字符。 | 
  **lang** | **str**| 目标语种。目前仅支持 en（默认）。 | [optional] [default to en]
+ **engine** | **str**| 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 | [optional] 
 
 ### Return type
 
@@ -168,6 +171,90 @@ No authorization required
 **400** | 参数错误。例如 word 参数为空或超过了最大长度限制。 |  -  |
 **404** | 未找到该单词的释义，可能是由于拼写错误或词库暂未收录。 |  -  |
 **502** | 查词服务暂时不可用，请稍后重试。 |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_dictionary_suggest**
+> GetDictionarySuggest200Response get_dictionary_suggest(q, limit=limit)
+
+词典推荐语
+
+想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。
+
+## 功能概述
+传入用户正在输入的前缀 `q`（也兼容参数名 `word`），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。
+
+## 返回内容涵盖
+- **query**：本次实际参与匹配的查询前缀。
+- **count**：返回的候选词数量。
+- **suggestions**：推荐列表数组。每项包含 `word`（候选词）和可选的 `meaning`（简短释义）。
+
+## 使用须知
+**空结果处理**
+当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 `suggestions` 会是一个空数组 `[]`。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+
+### Example
+
+
+```python
+import uapi
+from uapi.models.get_dictionary_suggest200_response import GetDictionarySuggest200Response
+from uapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://uapis.cn
+# See configuration.py for a list of all supported configuration parameters.
+configuration = uapi.Configuration(
+    host = "https://uapis.cn"
+)
+
+
+# Enter a context with an instance of the API client
+with uapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = uapi.DictionaryApi(api_client)
+    q = 'pre' # str | 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。
+    limit = 10 # int | 最多返回多少条候选词。默认 10，最大 30。 (optional) (default to 10)
+
+    try:
+        # 词典推荐语
+        api_response = api_instance.get_dictionary_suggest(q, limit=limit)
+        print("The response of DictionaryApi->get_dictionary_suggest:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DictionaryApi->get_dictionary_suggest: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **str**| 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。 | 
+ **limit** | **int**| 最多返回多少条候选词。默认 10，最大 30。 | [optional] [default to 10]
+
+### Return type
+
+[**GetDictionarySuggest200Response**](GetDictionarySuggest200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | 查询成功，返回单词推荐列表。如果没有匹配项，suggestions 将为空数组。 |  -  |
+**400** | 参数错误。例如 q 参数为空、长度超限，或 limit 不在合法范围内。 |  -  |
+**502** | 服务暂时不可用，请稍后重试。 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

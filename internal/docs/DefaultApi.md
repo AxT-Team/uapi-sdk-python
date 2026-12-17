@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**get_search_engines**](DefaultApi.md#get_search_engines) | **GET** /search/engines | 搜索引擎配置
 [**get_sensitive_word_analyze_query**](DefaultApi.md#get_sensitive_word_analyze_query) | **GET** /sensitive-word/analyze-query | 敏感词分析 (GET)
+[**post_execution_run**](DefaultApi.md#post_execution_run) | **POST** /execution/run | 在线运行代码
 [**post_search_aggregate**](DefaultApi.md#post_search_aggregate) | **POST** /search/aggregate | 智能搜索
 [**post_sensitive_word_analyze**](DefaultApi.md#post_sensitive_word_analyze) | **POST** /sensitive-word/analyze | 分析敏感词
 [**post_sensitive_word_quick_check**](DefaultApi.md#post_sensitive_word_quick_check) | **POST** /text/profanitycheck | 敏感词检测（快速）
@@ -155,6 +156,109 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **post_execution_run**
+> PostExecutionRun200Response post_execution_run(post_execution_run_request)
+
+在线运行代码
+
+想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。
+
+## 功能概述
+提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（`stdout`）、标准错误（`stderr`）以及程序的运行耗时和退出状态。
+
+**灵活的输入控制**
+你可以通过 `stdin` 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。
+
+**安全受控的网络策略**
+代码默认在断网的封闭环境下运行（`offline` 模式）。如果用户的代码需要拉取外部数据，你可以开启 `public` 模式，并严格限制允许访问的公网主机（如 `api.github.com`）和端口，从根源上杜绝恶意网络探测；也可以使用 `internal` 模式自由访问网络。
+
+**第三方库运行包**
+通过 `packs` 参数可以为代码加载常用第三方库（如 Python 的 `requests`、Node 的 `axios` 等），开箱即用，无需安装。
+
+## 使用须知
+> [!IMPORTANT]
+> 接口返回 HTTP `200` 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 `status` 字段来判断结果（`success` 为成功，其余可能为 `compile_error`、`runtime_error` 或 `timeout`）。
+
+**容量限制**：
+- 传入的源代码（`code`）以及标准输入（`stdin`）最大均不可超过 65536 字节（按 UTF-8 编码计算）。
+- 执行超时时间最高可设置为 30000 毫秒（30秒）。
+
+### Example
+
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import uapi
+from uapi.models.post_execution_run200_response import PostExecutionRun200Response
+from uapi.models.post_execution_run_request import PostExecutionRunRequest
+from uapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://uapis.cn
+# See configuration.py for a list of all supported configuration parameters.
+configuration = uapi.Configuration(
+    host = "https://uapis.cn"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = uapi.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with uapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = uapi.DefaultApi(api_client)
+    post_execution_run_request = uapi.PostExecutionRunRequest() # PostExecutionRunRequest | 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。
+
+    try:
+        # 在线运行代码
+        api_response = api_instance.post_execution_run(post_execution_run_request)
+        print("The response of DefaultApi->post_execution_run:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->post_execution_run: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **post_execution_run_request** | [**PostExecutionRunRequest**](PostExecutionRunRequest.md)| 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。 | 
+
+### Return type
+
+[**PostExecutionRun200Response**](PostExecutionRun200Response.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | 云端执行服务成功处理了任务。请通过响应体内的 status 字段判断代码真实运行结果。 |  -  |
+**400** | 请求参数错误或 JSON 语法校验失败（例如：携带了未定义的未知字段、长度越界等）。 |  -  |
+**413** | 提交的内容过大。可能是源码 (code) 或输入流 (stdin) 超出了 65536 字节的限制。 |  -  |
+**503** | 代码执行沙盒服务暂时不可用或排队队列已满，请稍后重试。 |  -  |
+**504** | 服务等待执行结果超时，通常由于系统处于高负载状态导致。 |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **post_search_aggregate**
 > PostSearchAggregate200Response post_search_aggregate(post_search_aggregate_request)
 
@@ -264,7 +368,7 @@ No authorization required
 | `results` | array | 分析结果对象的数组。 |
 | `results[].k` | string | 您在请求中提供的原始关键词。 |
 | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 |
-| `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)。 |
+| `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)、`political`(政治敏感)。 |
 | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 |
 | `total` | integer | 本次请求成功分析的关键词总数。 |
       
@@ -290,7 +394,7 @@ configuration = uapi.Configuration(
 with uapi.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = uapi.DefaultApi(api_client)
-    post_sensitive_word_analyze_request = uapi.PostSensitiveWordAnalyzeRequest() # PostSensitiveWordAnalyzeRequest | 包含待检测关键词列表 `keywords` 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。
+    post_sensitive_word_analyze_request = uapi.PostSensitiveWordAnalyzeRequest() # PostSensitiveWordAnalyzeRequest | 包含待检测关键词 `keyword` 的 JSON 对象。最长 1,000 字符。
 
     try:
         # 分析敏感词
@@ -308,7 +412,7 @@ with uapi.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **post_sensitive_word_analyze_request** | [**PostSensitiveWordAnalyzeRequest**](PostSensitiveWordAnalyzeRequest.md)| 包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。 | 
+ **post_sensitive_word_analyze_request** | [**PostSensitiveWordAnalyzeRequest**](PostSensitiveWordAnalyzeRequest.md)| 包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。 | 
 
 ### Return type
 
@@ -414,6 +518,7 @@ No authorization required
 |-------------|-------------|------------------|
 **200** | 成功响应 |  -  |
 **400** | 请求体无效或文本为空 |  -  |
+**413** | 文本超过大小限制（单次请求最大 256KB） |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -32,7 +32,10 @@ Method | HTTP request | Description
 想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！
 
 ## 功能概述
-通过指定月份和日期，获取该日发生的程序员相关历史事件。同样使用AI智能筛选，确保事件的相关性和重要性。
+这是一个“历史上的今天”接口：按你指定的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，年份不作为查询条件。
+
+## 数据范围
+收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
 
 ### Example
 
@@ -107,7 +110,10 @@ No authorization required
 想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！
 
 ## 功能概述
-我们使用AI智能筛选从海量历史事件中挑选出与程序员、计算机科学相关的重要事件。每个事件都经过重要性评分和相关性评分，确保内容质量。
+这是一个“历史上的今天”接口：按服务器当天的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，并非只返回今年发生的事件。
+
+## 数据范围
+收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
 
 ### Example
 
@@ -263,7 +269,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_misc_holiday_calendar**
-> GetMiscHolidayCalendar200Response get_misc_holiday_calendar(var_date=var_date, month=month, year=year, timezone=timezone, holiday_type=holiday_type, include_nearby=include_nearby, nearby_limit=nearby_limit, exclude_past=exclude_past)
+> GetMiscHolidayCalendar200Response get_misc_holiday_calendar(var_date=var_date, month=month, year=year, timezone=timezone, holiday_type=holiday_type, region=region, include_nearby=include_nearby, nearby_limit=nearby_limit, exclude_past=exclude_past)
 
 查询节假日与万年历
 
@@ -303,13 +309,14 @@ with uapi.ApiClient(configuration) as api_client:
     year = 'year_example' # str | 按年查询时填写这个参数，例如查某一年。格式：`YYYY`。和 `date`、`month` 三选一。 (optional)
     timezone = 'Asia/Shanghai' # str | 时区名称，默认 Asia/Shanghai。 (optional) (default to 'Asia/Shanghai')
     holiday_type = all # str | 节日筛选类型，默认 all。 (optional) (default to all)
+    region = CN # str | 节假日地区，默认 CN（中国大陆）。传 HK 返回香港公众假期，目前覆盖 2025 至 2027 年。timezone 不会切换地区，查询香港假期需显式传 region=HK。 (optional) (default to CN)
     include_nearby = False # bool | 是否返回前后最近节日，仅 date 模式生效，默认 false。month/year 模式会忽略此参数。 (optional) (default to False)
     nearby_limit = 7 # int | 返回最近节日数量限制，默认 7，最大 30。仅 date 模式 + include_nearby=true 生效。 (optional) (default to 7)
     exclude_past = False # bool | 传 true 时，会过滤今天之前已经过去的节日。默认 false。 (optional) (default to False)
 
     try:
         # 查询节假日与万年历
-        api_response = api_instance.get_misc_holiday_calendar(var_date=var_date, month=month, year=year, timezone=timezone, holiday_type=holiday_type, include_nearby=include_nearby, nearby_limit=nearby_limit, exclude_past=exclude_past)
+        api_response = api_instance.get_misc_holiday_calendar(var_date=var_date, month=month, year=year, timezone=timezone, holiday_type=holiday_type, region=region, include_nearby=include_nearby, nearby_limit=nearby_limit, exclude_past=exclude_past)
         print("The response of MiscApi->get_misc_holiday_calendar:\n")
         pprint(api_response)
     except Exception as e:
@@ -328,6 +335,7 @@ Name | Type | Description  | Notes
  **year** | **str**| 按年查询时填写这个参数，例如查某一年。格式：&#x60;YYYY&#x60;。和 &#x60;date&#x60;、&#x60;month&#x60; 三选一。 | [optional] 
  **timezone** | **str**| 时区名称，默认 Asia/Shanghai。 | [optional] [default to &#39;Asia/Shanghai&#39;]
  **holiday_type** | **str**| 节日筛选类型，默认 all。 | [optional] [default to all]
+ **region** | **str**| 节假日地区，默认 CN（中国大陆）。传 HK 返回香港公众假期，目前覆盖 2025 至 2027 年。timezone 不会切换地区，查询香港假期需显式传 region&#x3D;HK。 | [optional] [default to CN]
  **include_nearby** | **bool**| 是否返回前后最近节日，仅 date 模式生效，默认 false。month/year 模式会忽略此参数。 | [optional] [default to False]
  **nearby_limit** | **int**| 返回最近节日数量限制，默认 7，最大 30。仅 date 模式 + include_nearby&#x3D;true 生效。 | [optional] [default to 7]
  **exclude_past** | **bool**| 传 true 时，会过滤今天之前已经过去的节日。默认 false。 | [optional] [default to False]
@@ -374,6 +382,9 @@ No authorization required
 
 ### 搜索模式
 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。
+
+> [!NOTE]
+> 返回的 `update_time` 统一为 UTC 时间，采用 ISO 8601 格式并以 `Z` 结尾（例如 `2026-03-20T21:39:16.000Z`）。如需按北京时间展示，请自行 +8 小时。
 
 ### Example
 
@@ -686,7 +697,7 @@ No authorization required
 想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。
 
 ## 功能概述
-提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）以及所属的运营商信息。
+提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）、所属的运营商信息，以及归属城市的电话区号（`area_code`）。
 
 ### Example
 
@@ -1065,7 +1076,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_misc_tracking_query**
-> GetMiscTrackingQuery200Response get_misc_tracking_query(tracking_number, carrier_code=carrier_code, phone=phone)
+> GetMiscTrackingQuery200Response get_misc_tracking_query(tracking_number, carrier_code=carrier_code, phone=phone, refresh=refresh)
 
 查询快递物流信息
 
@@ -1103,10 +1114,11 @@ with uapi.ApiClient(configuration) as api_client:
     tracking_number = 'YT1234567890123' # str | 快递单号，通常是一串10-20位的数字或字母数字组合。
     carrier_code = 'carrier_code_example' # str | 快递公司编码（可选）。不填写时系统会自动识别，填写后可加快查询速度。 (optional)
     phone = 'phone_example' # str | 收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。 (optional)
+    refresh = False # bool | 是否重新获取最新物流信息。 (optional) (default to False)
 
     try:
         # 查询快递物流信息
-        api_response = api_instance.get_misc_tracking_query(tracking_number, carrier_code=carrier_code, phone=phone)
+        api_response = api_instance.get_misc_tracking_query(tracking_number, carrier_code=carrier_code, phone=phone, refresh=refresh)
         print("The response of MiscApi->get_misc_tracking_query:\n")
         pprint(api_response)
     except Exception as e:
@@ -1123,6 +1135,7 @@ Name | Type | Description  | Notes
  **tracking_number** | **str**| 快递单号，通常是一串10-20位的数字或字母数字组合。 | 
  **carrier_code** | **str**| 快递公司编码（可选）。不填写时系统会自动识别，填写后可加快查询速度。 | [optional] 
  **phone** | **str**| 收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。 | [optional] 
+ **refresh** | **bool**| 是否重新获取最新物流信息。 | [optional] [default to False]
 
 ### Return type
 
@@ -1166,7 +1179,7 @@ No authorization required
 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据）
 - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据）
 - `hourly=true`：逐小时预报（24小时）
-- `minutely=true`：分钟级降水预报（仅国内城市，精确到2分钟）
+- `minutely=true`：分钟级降水预报（国内城市精确到2分钟；国际城市通常为15分钟粒度，部分欧洲城市可达5分钟）
 - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）
 
 ## 天气字段说明
@@ -1201,7 +1214,7 @@ with uapi.ApiClient(configuration) as api_client:
     extended = True # bool | 返回扩展气象字段（体感温度、能见度、气压、紫外线、降水量、云量、空气质量指数及污染物分项数据）。 (optional)
     forecast = True # bool | 返回多天预报数据（最多7天），含每天的最高温度、最低温度、白天夜间天气、风向风力、日出日落等。 (optional)
     hourly = True # bool | 返回逐小时预报（24小时），含温度、天气、风向风速、湿度、降水概率等。 (optional)
-    minutely = True # bool | 返回分钟级降水预报（仅国内城市），精确到2分钟。 (optional)
+    minutely = True # bool | 返回分钟级降水预报。国内城市精确到2分钟，国际城市通常为15分钟粒度，实际间隔以 granularity_minutes 字段为准。 (optional)
     indices = True # bool | 返回18项生活指数（穿衣、紫外线、洗车、晾晒、空调、感冒、运动、舒适度、出行、钓鱼、过敏、防晒、心情、啤酒、雨伞、交通、空气净化器、花粉）。 (optional)
     lang = zh # str | 返回语言。`zh` 返回中文（默认），`en` 返回英文。城市名翻译覆盖 7000+ 城市。生活指数（`indices`）目前仅支持中文。 (optional) (default to zh)
 
@@ -1226,7 +1239,7 @@ Name | Type | Description  | Notes
  **extended** | **bool**| 返回扩展气象字段（体感温度、能见度、气压、紫外线、降水量、云量、空气质量指数及污染物分项数据）。 | [optional] 
  **forecast** | **bool**| 返回多天预报数据（最多7天），含每天的最高温度、最低温度、白天夜间天气、风向风力、日出日落等。 | [optional] 
  **hourly** | **bool**| 返回逐小时预报（24小时），含温度、天气、风向风速、湿度、降水概率等。 | [optional] 
- **minutely** | **bool**| 返回分钟级降水预报（仅国内城市），精确到2分钟。 | [optional] 
+ **minutely** | **bool**| 返回分钟级降水预报。国内城市精确到2分钟，国际城市通常为15分钟粒度，实际间隔以 granularity_minutes 字段为准。 | [optional] 
  **indices** | **bool**| 返回18项生活指数（穿衣、紫外线、洗车、晾晒、空调、感冒、运动、舒适度、出行、钓鱼、过敏、防晒、心情、啤酒、雨伞、交通、空气净化器、花粉）。 | [optional] 
  **lang** | **str**| 返回语言。&#x60;zh&#x60; 返回中文（默认），&#x60;en&#x60; 返回英文。城市名翻译覆盖 7000+ 城市。生活指数（&#x60;indices&#x60;）目前仅支持中文。 | [optional] [default to zh]
 

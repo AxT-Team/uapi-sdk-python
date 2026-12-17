@@ -17,24 +17,24 @@ import json
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
-from uapi.models.markdown import Markdown
 from uapi.models.post_text_markdown_to_pdf413_response_one_of import PostTextMarkdownToPdf413ResponseOneOf
+from uapi.models.post_text_markdown_to_pdf413_response_one_of1 import PostTextMarkdownToPdf413ResponseOneOf1
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-POSTTEXTMARKDOWNTOPDF413RESPONSE_ONE_OF_SCHEMAS = ["Markdown", "PostTextMarkdownToPdf413ResponseOneOf"]
+POSTTEXTMARKDOWNTOPDF413RESPONSE_ONE_OF_SCHEMAS = ["PostTextMarkdownToPdf413ResponseOneOf", "PostTextMarkdownToPdf413ResponseOneOf1"]
 
 class PostTextMarkdownToPdf413Response(BaseModel):
     """
     PostTextMarkdownToPdf413Response
     """
-    # data type: Markdown
-    oneof_schema_1_validator: Optional[Markdown] = None
     # data type: PostTextMarkdownToPdf413ResponseOneOf
-    oneof_schema_2_validator: Optional[PostTextMarkdownToPdf413ResponseOneOf] = None
-    actual_instance: Optional[Union[Markdown, PostTextMarkdownToPdf413ResponseOneOf]] = None
-    one_of_schemas: Set[str] = { "Markdown", "PostTextMarkdownToPdf413ResponseOneOf" }
+    oneof_schema_1_validator: Optional[PostTextMarkdownToPdf413ResponseOneOf] = None
+    # data type: PostTextMarkdownToPdf413ResponseOneOf1
+    oneof_schema_2_validator: Optional[PostTextMarkdownToPdf413ResponseOneOf1] = None
+    actual_instance: Optional[Union[PostTextMarkdownToPdf413ResponseOneOf, PostTextMarkdownToPdf413ResponseOneOf1]] = None
+    one_of_schemas: Set[str] = { "PostTextMarkdownToPdf413ResponseOneOf", "PostTextMarkdownToPdf413ResponseOneOf1" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -57,22 +57,22 @@ class PostTextMarkdownToPdf413Response(BaseModel):
         instance = PostTextMarkdownToPdf413Response.model_construct()
         error_messages = []
         match = 0
-        # validate data type: Markdown
-        if not isinstance(v, Markdown):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `Markdown`")
-        else:
-            match += 1
         # validate data type: PostTextMarkdownToPdf413ResponseOneOf
         if not isinstance(v, PostTextMarkdownToPdf413ResponseOneOf):
             error_messages.append(f"Error! Input type `{type(v)}` is not `PostTextMarkdownToPdf413ResponseOneOf`")
         else:
             match += 1
+        # validate data type: PostTextMarkdownToPdf413ResponseOneOf1
+        if not isinstance(v, PostTextMarkdownToPdf413ResponseOneOf1):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PostTextMarkdownToPdf413ResponseOneOf1`")
+        else:
+            match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in PostTextMarkdownToPdf413Response with oneOf schemas: Markdown, PostTextMarkdownToPdf413ResponseOneOf. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in PostTextMarkdownToPdf413Response with oneOf schemas: PostTextMarkdownToPdf413ResponseOneOf, PostTextMarkdownToPdf413ResponseOneOf1. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in PostTextMarkdownToPdf413Response with oneOf schemas: Markdown, PostTextMarkdownToPdf413ResponseOneOf. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in PostTextMarkdownToPdf413Response with oneOf schemas: PostTextMarkdownToPdf413ResponseOneOf, PostTextMarkdownToPdf413ResponseOneOf1. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -87,25 +87,25 @@ class PostTextMarkdownToPdf413Response(BaseModel):
         error_messages = []
         match = 0
 
-        # deserialize data into Markdown
-        try:
-            instance.actual_instance = Markdown.from_json(json_str)
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
         # deserialize data into PostTextMarkdownToPdf413ResponseOneOf
         try:
             instance.actual_instance = PostTextMarkdownToPdf413ResponseOneOf.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into PostTextMarkdownToPdf413ResponseOneOf1
+        try:
+            instance.actual_instance = PostTextMarkdownToPdf413ResponseOneOf1.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into PostTextMarkdownToPdf413Response with oneOf schemas: Markdown, PostTextMarkdownToPdf413ResponseOneOf. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into PostTextMarkdownToPdf413Response with oneOf schemas: PostTextMarkdownToPdf413ResponseOneOf, PostTextMarkdownToPdf413ResponseOneOf1. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into PostTextMarkdownToPdf413Response with oneOf schemas: Markdown, PostTextMarkdownToPdf413ResponseOneOf. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into PostTextMarkdownToPdf413Response with oneOf schemas: PostTextMarkdownToPdf413ResponseOneOf, PostTextMarkdownToPdf413ResponseOneOf1. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -119,7 +119,7 @@ class PostTextMarkdownToPdf413Response(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], Markdown, PostTextMarkdownToPdf413ResponseOneOf]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], PostTextMarkdownToPdf413ResponseOneOf, PostTextMarkdownToPdf413ResponseOneOf1]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

@@ -91,11 +91,6 @@ class GetSocialBilibiliLiveroom200Response(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of new_pendants
         if self.new_pendants:
             _dict['new_pendants'] = self.new_pendants.to_dict()
-        # set to None if new_pendants (nullable) is None
-        # and model_fields_set contains the field
-        if self.new_pendants is None and "new_pendants" in self.model_fields_set:
-            _dict['new_pendants'] = None
-
         return _dict
 
     @classmethod

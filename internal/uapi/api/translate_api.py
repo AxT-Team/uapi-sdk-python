@@ -312,7 +312,7 @@ class TranslateApi:
 
         :param target_lang: 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 (required)
         :type target_lang: str
-        :param post_ai_translate_request:  (required)
+        :param post_ai_translate_request: (required)
         :type post_ai_translate_request: PostAiTranslateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -349,6 +349,7 @@ class TranslateApi:
             '200': "PostAiTranslate200Response",
             '400': "PostAiTranslate400Response",
             '401': "PostAiTranslate401Response",
+            '422': "PostAiTranslate422Response",
             '429': "PostAiTranslate429Response",
             '500': "PostAiTranslate500Response",
         }
@@ -387,7 +388,7 @@ class TranslateApi:
 
         :param target_lang: 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 (required)
         :type target_lang: str
-        :param post_ai_translate_request:  (required)
+        :param post_ai_translate_request: (required)
         :type post_ai_translate_request: PostAiTranslateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -424,6 +425,7 @@ class TranslateApi:
             '200': "PostAiTranslate200Response",
             '400': "PostAiTranslate400Response",
             '401': "PostAiTranslate401Response",
+            '422': "PostAiTranslate422Response",
             '429': "PostAiTranslate429Response",
             '500': "PostAiTranslate500Response",
         }
@@ -462,7 +464,7 @@ class TranslateApi:
 
         :param target_lang: 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 (required)
         :type target_lang: str
-        :param post_ai_translate_request:  (required)
+        :param post_ai_translate_request: (required)
         :type post_ai_translate_request: PostAiTranslateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -499,6 +501,7 @@ class TranslateApi:
             '200': "PostAiTranslate200Response",
             '400': "PostAiTranslate400Response",
             '401': "PostAiTranslate401Response",
+            '422': "PostAiTranslate422Response",
             '429': "PostAiTranslate429Response",
             '500': "PostAiTranslate500Response",
         }
@@ -611,7 +614,7 @@ class TranslateApi:
 
         想让翻译结果像打字机一样逐字显示出来？这个流式翻译接口能实现这种效果。  ## 功能概述 不同于传统翻译API一次性返回完整结果，这个接口会实时地、一个字一个字地把翻译内容推给你（就像ChatGPT回复消息那样），非常适合用在聊天应用、直播字幕等需要即时反馈的场景。  ## 它能做什么 - **中英互译**：支持中文和英文之间的双向翻译 - **自动识别**：不确定源语言？设置为 `auto` 让我们自动检测 - **逐字返回**：翻译结果会像打字机一样逐字流式返回，用户体验更流畅 - **音频朗读**：部分翻译结果会附带音频链接，方便朗读  ## 支持的语言 目前专注于中英互译，支持以下选项： - `中文`（简体/繁体） - `英文` - `auto`（自动检测）
 
-        :param post_translate_stream_request:  (required)
+        :param post_translate_stream_request: (required)
         :type post_translate_stream_request: PostTranslateStreamRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -680,7 +683,7 @@ class TranslateApi:
 
         想让翻译结果像打字机一样逐字显示出来？这个流式翻译接口能实现这种效果。  ## 功能概述 不同于传统翻译API一次性返回完整结果，这个接口会实时地、一个字一个字地把翻译内容推给你（就像ChatGPT回复消息那样），非常适合用在聊天应用、直播字幕等需要即时反馈的场景。  ## 它能做什么 - **中英互译**：支持中文和英文之间的双向翻译 - **自动识别**：不确定源语言？设置为 `auto` 让我们自动检测 - **逐字返回**：翻译结果会像打字机一样逐字流式返回，用户体验更流畅 - **音频朗读**：部分翻译结果会附带音频链接，方便朗读  ## 支持的语言 目前专注于中英互译，支持以下选项： - `中文`（简体/繁体） - `英文` - `auto`（自动检测）
 
-        :param post_translate_stream_request:  (required)
+        :param post_translate_stream_request: (required)
         :type post_translate_stream_request: PostTranslateStreamRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -749,7 +752,7 @@ class TranslateApi:
 
         想让翻译结果像打字机一样逐字显示出来？这个流式翻译接口能实现这种效果。  ## 功能概述 不同于传统翻译API一次性返回完整结果，这个接口会实时地、一个字一个字地把翻译内容推给你（就像ChatGPT回复消息那样），非常适合用在聊天应用、直播字幕等需要即时反馈的场景。  ## 它能做什么 - **中英互译**：支持中文和英文之间的双向翻译 - **自动识别**：不确定源语言？设置为 `auto` 让我们自动检测 - **逐字返回**：翻译结果会像打字机一样逐字流式返回，用户体验更流畅 - **音频朗读**：部分翻译结果会附带音频链接，方便朗读  ## 支持的语言 目前专注于中英互译，支持以下选项： - `中文`（简体/繁体） - `英文` - `auto`（自动检测）
 
-        :param post_translate_stream_request:  (required)
+        :param post_translate_stream_request: (required)
         :type post_translate_stream_request: PostTranslateStreamRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -893,7 +896,7 @@ class TranslateApi:
 
         :param to_lang: 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 (required)
         :type to_lang: str
-        :param post_translate_text_request:  (required)
+        :param post_translate_text_request: (required)
         :type post_translate_text_request: PostTranslateTextRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -966,7 +969,7 @@ class TranslateApi:
 
         :param to_lang: 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 (required)
         :type to_lang: str
-        :param post_translate_text_request:  (required)
+        :param post_translate_text_request: (required)
         :type post_translate_text_request: PostTranslateTextRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1039,7 +1042,7 @@ class TranslateApi:
 
         :param to_lang: 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 (required)
         :type to_lang: str
-        :param post_translate_text_request:  (required)
+        :param post_translate_text_request: (required)
         :type post_translate_text_request: PostTranslateTextRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

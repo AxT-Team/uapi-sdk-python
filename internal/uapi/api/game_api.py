@@ -20,6 +20,7 @@ from pydantic import Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Optional
 from typing_extensions import Annotated
 from uapi.models.get_game_epic_free200_response import GetGameEpicFree200Response
+from uapi.models.get_game_minecraft_bedrockstatus200_response import GetGameMinecraftBedrockstatus200Response
 from uapi.models.get_game_minecraft_historyid200_response import GetGameMinecraftHistoryid200Response
 from uapi.models.get_game_minecraft_mods200_response import GetGameMinecraftMods200Response
 from uapi.models.get_game_minecraft_serverstatus200_response import GetGameMinecraftServerstatus200Response
@@ -279,6 +280,274 @@ class GameApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/game/epic-free',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_game_minecraft_bedrockstatus(
+        self,
+        server: Annotated[StrictStr, Field(description="基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> GetGameMinecraftBedrockstatus200Response:
+        """查询 MC 基岩版服务器
+
+        想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。  ## 功能概述 只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。  **离线与缺省字段处理** 当目标服务器离线或无法连通时，响应体中仅会返回 `online: false`，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。  **延迟与测速** 响应中的 `latency_ms` 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+
+        :param server: 基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。 (required)
+        :type server: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_game_minecraft_bedrockstatus_serialize(
+            server=server,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetGameMinecraftBedrockstatus200Response",
+            '400': "GetGameMinecraftBedrockstatus400Response",
+            '500': "GetGameMinecraftBedrockstatus500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_game_minecraft_bedrockstatus_with_http_info(
+        self,
+        server: Annotated[StrictStr, Field(description="基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[GetGameMinecraftBedrockstatus200Response]:
+        """查询 MC 基岩版服务器
+
+        想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。  ## 功能概述 只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。  **离线与缺省字段处理** 当目标服务器离线或无法连通时，响应体中仅会返回 `online: false`，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。  **延迟与测速** 响应中的 `latency_ms` 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+
+        :param server: 基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。 (required)
+        :type server: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_game_minecraft_bedrockstatus_serialize(
+            server=server,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetGameMinecraftBedrockstatus200Response",
+            '400': "GetGameMinecraftBedrockstatus400Response",
+            '500': "GetGameMinecraftBedrockstatus500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_game_minecraft_bedrockstatus_without_preload_content(
+        self,
+        server: Annotated[StrictStr, Field(description="基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """查询 MC 基岩版服务器
+
+        想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。  ## 功能概述 只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。  **离线与缺省字段处理** 当目标服务器离线或无法连通时，响应体中仅会返回 `online: false`，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。  **延迟与测速** 响应中的 `latency_ms` 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+
+        :param server: 基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。 (required)
+        :type server: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_game_minecraft_bedrockstatus_serialize(
+            server=server,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetGameMinecraftBedrockstatus200Response",
+            '400': "GetGameMinecraftBedrockstatus400Response",
+            '500': "GetGameMinecraftBedrockstatus500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_game_minecraft_bedrockstatus_serialize(
+        self,
+        server,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if server is not None:
+            
+            _query_params.append(('server', server))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/game/minecraft/bedrockstatus',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

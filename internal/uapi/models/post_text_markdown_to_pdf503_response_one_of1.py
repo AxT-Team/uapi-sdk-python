@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class PostTextMarkdownToPdf503ResponseOneOf1(BaseModel):
     """
-    PostTextMarkdownToPdf503ResponseOneOf1
+    渲染器暂时不可用
     """ # noqa: E501
     code: Optional[StrictStr] = None
     message: Optional[StrictStr] = None

@@ -28,7 +28,7 @@ class PostSensitiveWordAnalyze200ResponseResultsInner(BaseModel):
     PostSensitiveWordAnalyze200ResponseResultsInner
     """ # noqa: E501
     category: Optional[StrictStr] = None
-    confidence: Optional[Union[Annotated[float, Field(le=1.0, strict=True, ge=0.0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None
+    confidence: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None
     k: Optional[StrictStr] = None
     label: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["category", "confidence", "k", "label"]
@@ -39,8 +39,8 @@ class PostSensitiveWordAnalyze200ResponseResultsInner(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['safe', 'threat', 'porn', 'fraud', 'insult']):
-            raise ValueError("must be one of enum values ('safe', 'threat', 'porn', 'fraud', 'insult')")
+        if value not in set(['safe', 'threat', 'porn', 'fraud', 'insult', 'political']):
+            raise ValueError("must be one of enum values ('safe', 'threat', 'porn', 'fraud', 'insult', 'political')")
         return value
 
     @field_validator('label')

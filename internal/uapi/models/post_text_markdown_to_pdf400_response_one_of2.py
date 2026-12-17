@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class PostTextMarkdownToPdf400ResponseOneOf2(BaseModel):
     """
-    PostTextMarkdownToPdf400ResponseOneOf2
+    包含原始 HTML
     """ # noqa: E501
     code: Optional[StrictStr] = None
     message: Optional[StrictStr] = None

@@ -37,14 +37,15 @@ class GetSocialQqGroupinfo200Response(BaseModel):
     group_id: Optional[StrictStr] = Field(default=None, description="群号")
     group_memo: Optional[StrictStr] = Field(default=None, description="群公告/简介（可选）")
     group_name: Optional[StrictStr] = Field(default=None, description="群名称")
-    join_url: Optional[StrictStr] = Field(default=None, description="加群链接（QR码URL）")
+    join_qrcode: Optional[StrictStr] = Field(default=None, description="加群二维码图片 URL（内容同 `join_url`）")
+    join_url: Optional[StrictStr] = Field(default=None, description="加群链接")
     last_updated: Optional[StrictStr] = Field(default=None, description="最后更新时间（ISO 8601格式）")
     max_member_count: Optional[StrictInt] = Field(default=None, description="最大成员数")
     member_count: Optional[StrictInt] = Field(default=None, description="当前成员数")
     owner_uid: Optional[StrictStr] = Field(default=None, description="群主UID（可选）")
     owner_uin: Optional[StrictStr] = Field(default=None, description="群主QQ号（可选）")
     tag: Optional[StrictStr] = Field(default=None, description="群标签")
-    __properties: ClassVar[List[str]] = ["active_member_num", "avatar_url", "cert_text", "cert_type", "create_time", "create_time_str", "description", "group_grade", "group_id", "group_memo", "group_name", "join_url", "last_updated", "max_member_count", "member_count", "owner_uid", "owner_uin", "tag"]
+    __properties: ClassVar[List[str]] = ["active_member_num", "avatar_url", "cert_text", "cert_type", "create_time", "create_time_str", "description", "group_grade", "group_id", "group_memo", "group_name", "join_qrcode", "join_url", "last_updated", "max_member_count", "member_count", "owner_uid", "owner_uin", "tag"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -108,6 +109,7 @@ class GetSocialQqGroupinfo200Response(BaseModel):
             "group_id": obj.get("group_id"),
             "group_memo": obj.get("group_memo"),
             "group_name": obj.get("group_name"),
+            "join_qrcode": obj.get("join_qrcode"),
             "join_url": obj.get("join_url"),
             "last_updated": obj.get("last_updated"),
             "max_member_count": obj.get("max_member_count"),

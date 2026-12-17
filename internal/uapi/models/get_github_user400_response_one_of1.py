@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class GetGithubUser400ResponseOneOf1(BaseModel):
     """
-    GetGithubUser400ResponseOneOf1
+    非法的作用域
     """ # noqa: E501
     code: Optional[StrictStr] = Field(default=None, description="错误码。")
     error: Optional[StrictStr] = Field(default=None, description="错误原因说明。")

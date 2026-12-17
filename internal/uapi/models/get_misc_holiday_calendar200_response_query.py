@@ -32,9 +32,10 @@ class GetMiscHolidayCalendar200ResponseQuery(BaseModel):
     include_nearby: Optional[StrictBool] = Field(default=None, description="是否开启前后最近节日查询。")
     month: Optional[StrictStr] = Field(default=None, description="月视图查询参数。month 模式下为 YYYY-MM，其余模式下为空字符串。")
     nearby_limit: Optional[StrictInt] = Field(default=None, description="前后最近节日返回数量上限。")
+    region: Optional[StrictStr] = Field(default=None, description="节假日地区：CN（中国大陆）或 HK（香港）。")
     timezone: Optional[StrictStr] = Field(default=None, description="实际生效的时区。")
     year: Optional[StrictStr] = Field(default=None, description="年视图查询参数。year 模式下为 YYYY，其余模式下为空字符串。")
-    __properties: ClassVar[List[str]] = ["date", "exclude_past", "holiday_type", "include_nearby", "month", "nearby_limit", "timezone", "year"]
+    __properties: ClassVar[List[str]] = ["date", "exclude_past", "holiday_type", "include_nearby", "month", "nearby_limit", "region", "timezone", "year"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -93,6 +94,7 @@ class GetMiscHolidayCalendar200ResponseQuery(BaseModel):
             "include_nearby": obj.get("include_nearby"),
             "month": obj.get("month"),
             "nearby_limit": obj.get("nearby_limit"),
+            "region": obj.get("region"),
             "timezone": obj.get("timezone"),
             "year": obj.get("year")
         })

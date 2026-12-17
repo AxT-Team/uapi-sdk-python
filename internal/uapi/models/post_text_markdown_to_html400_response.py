@@ -17,14 +17,14 @@ import json
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
-from uapi.models.markdown import Markdown
 from uapi.models.post_text_markdown_to_html400_response_one_of import PostTextMarkdownToHtml400ResponseOneOf
 from uapi.models.post_text_markdown_to_html400_response_one_of1 import PostTextMarkdownToHtml400ResponseOneOf1
+from uapi.models.post_text_markdown_to_html400_response_one_of2 import PostTextMarkdownToHtml400ResponseOneOf2
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-POSTTEXTMARKDOWNTOHTML400RESPONSE_ONE_OF_SCHEMAS = ["Markdown", "PostTextMarkdownToHtml400ResponseOneOf", "PostTextMarkdownToHtml400ResponseOneOf1"]
+POSTTEXTMARKDOWNTOHTML400RESPONSE_ONE_OF_SCHEMAS = ["PostTextMarkdownToHtml400ResponseOneOf", "PostTextMarkdownToHtml400ResponseOneOf1", "PostTextMarkdownToHtml400ResponseOneOf2"]
 
 class PostTextMarkdownToHtml400Response(BaseModel):
     """
@@ -32,12 +32,12 @@ class PostTextMarkdownToHtml400Response(BaseModel):
     """
     # data type: PostTextMarkdownToHtml400ResponseOneOf
     oneof_schema_1_validator: Optional[PostTextMarkdownToHtml400ResponseOneOf] = None
-    # data type: Markdown
-    oneof_schema_2_validator: Optional[Markdown] = None
     # data type: PostTextMarkdownToHtml400ResponseOneOf1
-    oneof_schema_3_validator: Optional[PostTextMarkdownToHtml400ResponseOneOf1] = None
-    actual_instance: Optional[Union[Markdown, PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToHtml400ResponseOneOf1]] = None
-    one_of_schemas: Set[str] = { "Markdown", "PostTextMarkdownToHtml400ResponseOneOf", "PostTextMarkdownToHtml400ResponseOneOf1" }
+    oneof_schema_2_validator: Optional[PostTextMarkdownToHtml400ResponseOneOf1] = None
+    # data type: PostTextMarkdownToHtml400ResponseOneOf2
+    oneof_schema_3_validator: Optional[PostTextMarkdownToHtml400ResponseOneOf2] = None
+    actual_instance: Optional[Union[PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToHtml400ResponseOneOf1, PostTextMarkdownToHtml400ResponseOneOf2]] = None
+    one_of_schemas: Set[str] = { "PostTextMarkdownToHtml400ResponseOneOf", "PostTextMarkdownToHtml400ResponseOneOf1", "PostTextMarkdownToHtml400ResponseOneOf2" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -65,22 +65,22 @@ class PostTextMarkdownToHtml400Response(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `PostTextMarkdownToHtml400ResponseOneOf`")
         else:
             match += 1
-        # validate data type: Markdown
-        if not isinstance(v, Markdown):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `Markdown`")
-        else:
-            match += 1
         # validate data type: PostTextMarkdownToHtml400ResponseOneOf1
         if not isinstance(v, PostTextMarkdownToHtml400ResponseOneOf1):
             error_messages.append(f"Error! Input type `{type(v)}` is not `PostTextMarkdownToHtml400ResponseOneOf1`")
         else:
             match += 1
+        # validate data type: PostTextMarkdownToHtml400ResponseOneOf2
+        if not isinstance(v, PostTextMarkdownToHtml400ResponseOneOf2):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PostTextMarkdownToHtml400ResponseOneOf2`")
+        else:
+            match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in PostTextMarkdownToHtml400Response with oneOf schemas: Markdown, PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToHtml400ResponseOneOf1. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in PostTextMarkdownToHtml400Response with oneOf schemas: PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToHtml400ResponseOneOf1, PostTextMarkdownToHtml400ResponseOneOf2. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in PostTextMarkdownToHtml400Response with oneOf schemas: Markdown, PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToHtml400ResponseOneOf1. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in PostTextMarkdownToHtml400Response with oneOf schemas: PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToHtml400ResponseOneOf1, PostTextMarkdownToHtml400ResponseOneOf2. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -101,25 +101,25 @@ class PostTextMarkdownToHtml400Response(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into Markdown
-        try:
-            instance.actual_instance = Markdown.from_json(json_str)
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
         # deserialize data into PostTextMarkdownToHtml400ResponseOneOf1
         try:
             instance.actual_instance = PostTextMarkdownToHtml400ResponseOneOf1.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into PostTextMarkdownToHtml400ResponseOneOf2
+        try:
+            instance.actual_instance = PostTextMarkdownToHtml400ResponseOneOf2.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into PostTextMarkdownToHtml400Response with oneOf schemas: Markdown, PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToHtml400ResponseOneOf1. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into PostTextMarkdownToHtml400Response with oneOf schemas: PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToHtml400ResponseOneOf1, PostTextMarkdownToHtml400ResponseOneOf2. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into PostTextMarkdownToHtml400Response with oneOf schemas: Markdown, PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToHtml400ResponseOneOf1. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into PostTextMarkdownToHtml400Response with oneOf schemas: PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToHtml400ResponseOneOf1, PostTextMarkdownToHtml400ResponseOneOf2. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -133,7 +133,7 @@ class PostTextMarkdownToHtml400Response(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], Markdown, PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToHtml400ResponseOneOf1]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToHtml400ResponseOneOf1, PostTextMarkdownToHtml400ResponseOneOf2]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

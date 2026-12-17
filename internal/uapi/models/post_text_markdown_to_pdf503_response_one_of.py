@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class PostTextMarkdownToPdf503ResponseOneOf(BaseModel):
     """
-    PostTextMarkdownToPdf503ResponseOneOf
+    服务未就绪
     """ # noqa: E501
     code: Optional[StrictStr] = None
     message: Optional[StrictStr] = None

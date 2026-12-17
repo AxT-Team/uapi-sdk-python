@@ -2,10 +2,13 @@
 
 # import apis into api package
 from uapi.api.default_api import DefaultApi
+from uapi.api.ai_models_api import AIModelsApi
+from uapi.api.billing_api import BillingApi
 from uapi.api.clipzy_api import ClipzyApi
 from uapi.api.convert_api import ConvertApi
 from uapi.api.daily_api import DailyApi
 from uapi.api.dictionary_api import DictionaryApi
+from uapi.api.food_api import FoodApi
 from uapi.api.game_api import GameApi
 from uapi.api.image_api import ImageApi
 from uapi.api.misc_api import MiscApi

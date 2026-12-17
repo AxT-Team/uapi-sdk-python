@@ -605,7 +605,7 @@ class NetworkApi:
     def get_network_ipinfo(
         self,
         ip: Annotated[StrictStr, Field(description="你需要查询的公网IP地址或域名（支持IPv4和IPv6）。")],
-        source: Annotated[Optional[StrictStr], Field(description="查询结果类型。不传时返回标准结果；如果设置为 `commercial`，将返回更完整的地理位置信息，但响应时间可能会稍长。")] = None,
+        source: Annotated[Optional[StrictStr], Field(description="查询数据源。设置为 `commercial` 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -625,7 +625,7 @@ class NetworkApi:
 
         :param ip: 你需要查询的公网IP地址或域名（支持IPv4和IPv6）。 (required)
         :type ip: str
-        :param source: 查询结果类型。不传时返回标准结果；如果设置为 `commercial`，将返回更完整的地理位置信息，但响应时间可能会稍长。
+        :param source: 查询数据源。设置为 `commercial` 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。
         :type source: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -679,7 +679,7 @@ class NetworkApi:
     def get_network_ipinfo_with_http_info(
         self,
         ip: Annotated[StrictStr, Field(description="你需要查询的公网IP地址或域名（支持IPv4和IPv6）。")],
-        source: Annotated[Optional[StrictStr], Field(description="查询结果类型。不传时返回标准结果；如果设置为 `commercial`，将返回更完整的地理位置信息，但响应时间可能会稍长。")] = None,
+        source: Annotated[Optional[StrictStr], Field(description="查询数据源。设置为 `commercial` 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -699,7 +699,7 @@ class NetworkApi:
 
         :param ip: 你需要查询的公网IP地址或域名（支持IPv4和IPv6）。 (required)
         :type ip: str
-        :param source: 查询结果类型。不传时返回标准结果；如果设置为 `commercial`，将返回更完整的地理位置信息，但响应时间可能会稍长。
+        :param source: 查询数据源。设置为 `commercial` 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。
         :type source: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -753,7 +753,7 @@ class NetworkApi:
     def get_network_ipinfo_without_preload_content(
         self,
         ip: Annotated[StrictStr, Field(description="你需要查询的公网IP地址或域名（支持IPv4和IPv6）。")],
-        source: Annotated[Optional[StrictStr], Field(description="查询结果类型。不传时返回标准结果；如果设置为 `commercial`，将返回更完整的地理位置信息，但响应时间可能会稍长。")] = None,
+        source: Annotated[Optional[StrictStr], Field(description="查询数据源。设置为 `commercial` 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -773,7 +773,7 @@ class NetworkApi:
 
         :param ip: 你需要查询的公网IP地址或域名（支持IPv4和IPv6）。 (required)
         :type ip: str
-        :param source: 查询结果类型。不传时返回标准结果；如果设置为 `commercial`，将返回更完整的地理位置信息，但响应时间可能会稍长。
+        :param source: 查询数据源。设置为 `commercial` 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。
         :type source: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -892,7 +892,7 @@ class NetworkApi:
     @validate_call
     def get_network_myip(
         self,
-        source: Annotated[Optional[StrictStr], Field(description="查询结果类型。不传时返回标准结果；如果设置为 `commercial`，将返回更完整的地理位置信息，但响应时间可能会稍长。")] = None,
+        source: Annotated[Optional[StrictStr], Field(description="查询数据源。设置为 `commercial` 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -910,7 +910,7 @@ class NetworkApi:
 
         想知道你自己的出口公网IP是多少吗？这个接口就是你的“网络身份证”。默认返回标准结果；如果传 `source=commercial`，可以返回更完整的位置信息。  ## 功能概述 调用此接口，它会返回你（即发起请求的客户端）的公网IP地址，并附带与 `/network/ipinfo` 接口相同的地理位置和网络归属信息。非常适合用于在网页上向用户展示他们自己的IP和地理位置。  当传 `source=commercial` 时，响应中会补充更完整的市、区、运营商、时区、海拔等信息，响应时间可能会稍长。
 
-        :param source: 查询结果类型。不传时返回标准结果；如果设置为 `commercial`，将返回更完整的地理位置信息，但响应时间可能会稍长。
+        :param source: 查询数据源。设置为 `commercial` 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。
         :type source: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -961,7 +961,7 @@ class NetworkApi:
     @validate_call
     def get_network_myip_with_http_info(
         self,
-        source: Annotated[Optional[StrictStr], Field(description="查询结果类型。不传时返回标准结果；如果设置为 `commercial`，将返回更完整的地理位置信息，但响应时间可能会稍长。")] = None,
+        source: Annotated[Optional[StrictStr], Field(description="查询数据源。设置为 `commercial` 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -979,7 +979,7 @@ class NetworkApi:
 
         想知道你自己的出口公网IP是多少吗？这个接口就是你的“网络身份证”。默认返回标准结果；如果传 `source=commercial`，可以返回更完整的位置信息。  ## 功能概述 调用此接口，它会返回你（即发起请求的客户端）的公网IP地址，并附带与 `/network/ipinfo` 接口相同的地理位置和网络归属信息。非常适合用于在网页上向用户展示他们自己的IP和地理位置。  当传 `source=commercial` 时，响应中会补充更完整的市、区、运营商、时区、海拔等信息，响应时间可能会稍长。
 
-        :param source: 查询结果类型。不传时返回标准结果；如果设置为 `commercial`，将返回更完整的地理位置信息，但响应时间可能会稍长。
+        :param source: 查询数据源。设置为 `commercial` 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。
         :type source: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1030,7 +1030,7 @@ class NetworkApi:
     @validate_call
     def get_network_myip_without_preload_content(
         self,
-        source: Annotated[Optional[StrictStr], Field(description="查询结果类型。不传时返回标准结果；如果设置为 `commercial`，将返回更完整的地理位置信息，但响应时间可能会稍长。")] = None,
+        source: Annotated[Optional[StrictStr], Field(description="查询数据源。设置为 `commercial` 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1048,7 +1048,7 @@ class NetworkApi:
 
         想知道你自己的出口公网IP是多少吗？这个接口就是你的“网络身份证”。默认返回标准结果；如果传 `source=commercial`，可以返回更完整的位置信息。  ## 功能概述 调用此接口，它会返回你（即发起请求的客户端）的公网IP地址，并附带与 `/network/ipinfo` 接口相同的地理位置和网络归属信息。非常适合用于在网页上向用户展示他们自己的IP和地理位置。  当传 `source=commercial` 时，响应中会补充更完整的市、区、运营商、时区、海拔等信息，响应时间可能会稍长。
 
-        :param source: 查询结果类型。不传时返回标准结果；如果设置为 `commercial`，将返回更完整的地理位置信息，但响应时间可能会稍长。
+        :param source: 查询数据源。设置为 `commercial` 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。
         :type source: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2266,7 +2266,7 @@ class NetworkApi:
     ) -> GetNetworkWhois200Response:
         """查询域名的WHOIS注册信息
 
-        想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：`GET /api/v1/network/whois?domain=google.com`   - 返回一个JSON对象，`whois` 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：`GET /api/v1/network/whois?domain=google.com&format=json`   - 返回一个JSON对象，`whois` 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
+        想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：`GET /api/v1/network/whois?domain=google.com`   - 返回一个JSON对象，`whois` 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：`GET /api/v1/network/whois?domain=google.com&format=json`   - 返回一个JSON对象，`whois` 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  无论哪种格式，响应都会带上 `registered` 布尔值，用来直接判断域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
 
         :param domain: 你需要查询WHOIS信息的域名。 (required)
         :type domain: str
@@ -2339,7 +2339,7 @@ class NetworkApi:
     ) -> ApiResponse[GetNetworkWhois200Response]:
         """查询域名的WHOIS注册信息
 
-        想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：`GET /api/v1/network/whois?domain=google.com`   - 返回一个JSON对象，`whois` 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：`GET /api/v1/network/whois?domain=google.com&format=json`   - 返回一个JSON对象，`whois` 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
+        想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：`GET /api/v1/network/whois?domain=google.com`   - 返回一个JSON对象，`whois` 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：`GET /api/v1/network/whois?domain=google.com&format=json`   - 返回一个JSON对象，`whois` 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  无论哪种格式，响应都会带上 `registered` 布尔值，用来直接判断域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
 
         :param domain: 你需要查询WHOIS信息的域名。 (required)
         :type domain: str
@@ -2412,7 +2412,7 @@ class NetworkApi:
     ) -> RESTResponseType:
         """查询域名的WHOIS注册信息
 
-        想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：`GET /api/v1/network/whois?domain=google.com`   - 返回一个JSON对象，`whois` 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：`GET /api/v1/network/whois?domain=google.com&format=json`   - 返回一个JSON对象，`whois` 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
+        想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：`GET /api/v1/network/whois?domain=google.com`   - 返回一个JSON对象，`whois` 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：`GET /api/v1/network/whois?domain=google.com&format=json`   - 返回一个JSON对象，`whois` 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  无论哪种格式，响应都会带上 `registered` 布尔值，用来直接判断域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
 
         :param domain: 你需要查询WHOIS信息的域名。 (required)
         :type domain: str

@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class GetGithubUser400ResponseOneOf(BaseModel):
     """
-    GetGithubUser400ResponseOneOf
+    参数组合冲突
     """ # noqa: E501
     code: Optional[StrictStr] = Field(default=None, description="错误码。")
     error: Optional[StrictStr] = Field(default=None, description="错误原因说明。")

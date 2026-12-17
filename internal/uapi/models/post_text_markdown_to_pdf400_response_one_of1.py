@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class PostTextMarkdownToPdf400ResponseOneOf1(BaseModel):
     """
-    PostTextMarkdownToPdf400ResponseOneOf1
+    纸张参数错误
     """ # noqa: E501
     code: Optional[StrictStr] = None
     message: Optional[StrictStr] = None

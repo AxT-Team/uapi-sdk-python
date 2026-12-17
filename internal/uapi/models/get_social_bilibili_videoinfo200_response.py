@@ -152,11 +152,6 @@ class GetSocialBilibiliVideoinfo200Response(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of ugc_season
         if self.ugc_season:
             _dict['ugc_season'] = self.ugc_season.to_dict()
-        # set to None if ugc_season (nullable) is None
-        # and model_fields_set contains the field
-        if self.ugc_season is None and "ugc_season" in self.model_fields_set:
-            _dict['ugc_season'] = None
-
         return _dict
 
     @classmethod

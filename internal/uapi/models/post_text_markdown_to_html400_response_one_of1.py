@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class PostTextMarkdownToHtml400ResponseOneOf1(BaseModel):
     """
-    PostTextMarkdownToHtml400ResponseOneOf1
+    缺少 Markdown 文本
     """ # noqa: E501
     code: Optional[StrictStr] = None
     message: Optional[StrictStr] = None

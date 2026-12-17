@@ -126,6 +126,12 @@ class UapiClient:
     ):
         self._http = _HTTP(_Config(_normalize_base_url(base_url), token, timeout, disable_cache))
         # 动态挂载每个 Tag 的 API 门面
+        _ai_and_models = _AiAndModelsApi(self._http)
+        self.ai_and_models = _ai_and_models
+        setattr(self, "AI & Models", _ai_and_models)
+        _billing = _BillingApi(self._http)
+        self.billing = _billing
+        setattr(self, "Billing", _billing)
         _clipzy_zai_xian_jian_tie_ban = _ClipzyZaiXianJianTieBanApi(self._http)
         self.clipzy_zai_xian_jian_tie_ban = _clipzy_zai_xian_jian_tie_ban
         setattr(self, "Clipzy 在线剪贴板", _clipzy_zai_xian_jian_tie_ban)
@@ -138,6 +144,9 @@ class UapiClient:
         _dictionary = _DictionaryApi(self._http)
         self.dictionary = _dictionary
         setattr(self, "Dictionary", _dictionary)
+        _food = _FoodApi(self._http)
+        self.food = _food
+        setattr(self, "Food", _food)
         _game = _GameApi(self._http)
         self.game = _game
         setattr(self, "Game", _game)
@@ -171,6 +180,9 @@ class UapiClient:
         _webparse = _WebparseApi(self._http)
         self.webparse = _webparse
         setattr(self, "WebParse", _webparse)
+        _dai_ma_zhi_xing = _DaiMaZhiXingApi(self._http)
+        self.dai_ma_zhi_xing = _dai_ma_zhi_xing
+        setattr(self, "代码执行", _dai_ma_zhi_xing)
         _min_gan_ci_shi_bie = _MinGanCiShiBieApi(self._http)
         self.min_gan_ci_shi_bie = _min_gan_ci_shi_bie
         setattr(self, "敏感词识别", _min_gan_ci_shi_bie)
@@ -185,6 +197,98 @@ class UapiClient:
     def last_response_meta(self) -> Optional[ResponseMeta]:
         return self._http.last_response_meta
 
+
+class _AiAndModelsApi:
+    def __init__(self, http: _HTTP):
+        self._http = http
+
+    
+    def get_ai_models(self, **kwargs):
+        r"""查询 AI 模型列表
+        想要在你的 AI 应用里做一个动态的“模型选择器”？或者想对比一下市面上各类大模型的参数和计费价格？这个接口帮你一网打尽全网主流的 AI 模型信息。
+
+## 功能概述
+调用此接口，即可获取全网主流 AI 模型的详细名录。不仅包含模型的 ID、名称和所属厂商，还详细标注了该模型支持的输入/输出模态（文本、图像、文件等）以及进阶能力（如深度推理 Reasoning、工具调用 Tools）。
+
+**多维度的筛选与排序**
+你可以通过参数对庞大的模型库进行精准过滤。例如，只筛选 `deepseek` 厂商的模型，或者只看支持 `image` 视觉模态的模型；同时还支持按模型发布时间或上下文窗口大小进行排序。
+
+**分页与数量控制**
+如果需要完整拉取，可以直接将 `limit` 设为 `0`（默认值）。若仅作展示测试，推荐设定合理的 `limit` 数值。
+        """
+        params = {}
+        body = {}
+        
+        if "query" == "query" and "q" in kwargs:
+            params["q"] = kwargs["q"]
+        
+        if "query" == "query" and "provider" in kwargs:
+            params["provider"] = kwargs["provider"]
+        
+        if "query" == "query" and "type" in kwargs:
+            params["type"] = kwargs["type"]
+        
+        if "query" == "query" and "modality" in kwargs:
+            params["modality"] = kwargs["modality"]
+        
+        if "query" == "query" and "capability" in kwargs:
+            params["capability"] = kwargs["capability"]
+        
+        if "query" == "query" and "sort" in kwargs:
+            params["sort"] = kwargs["sort"]
+        
+        if "query" == "query" and "order" in kwargs:
+            params["order"] = kwargs["order"]
+        
+        if "query" == "query" and "page" in kwargs:
+            params["page"] = kwargs["page"]
+        
+        if "query" == "query" and "limit" in kwargs:
+            params["limit"] = kwargs["limit"]
+        
+        if "_t" in kwargs:
+            params["_t"] = kwargs["_t"]
+        disable_cache = kwargs.get("disable_cache")
+        if disable_cache is None and "disableCache" in kwargs:
+            disable_cache = kwargs["disableCache"]
+        path = "/api/v1/ai/models"
+        
+        return self._http.request(
+            "GET",
+            path,
+            params=params,
+            json=body if body else None,
+            disable_cache=_coerce_optional_bool(disable_cache),
+        )
+    
+
+class _BillingApi:
+    def __init__(self, http: _HTTP):
+        self._http = http
+
+    
+    def get_billing_balance(self, **kwargs):
+        r"""查询账户余额与配额快照
+        使用 API Key 查询当前账户余额、积分与配额桶快照；匿名请求时返回当前访客 IP 的免费月度配额快照。
+        """
+        params = {}
+        body = {}
+        
+        if "_t" in kwargs:
+            params["_t"] = kwargs["_t"]
+        disable_cache = kwargs.get("disable_cache")
+        if disable_cache is None and "disableCache" in kwargs:
+            disable_cache = kwargs["disableCache"]
+        path = "/api/v1/billing/balance"
+        
+        return self._http.request(
+            "GET",
+            path,
+            params=params,
+            json=body if body else None,
+            disable_cache=_coerce_optional_bool(disable_cache),
+        )
+    
 
 class _ClipzyZaiXianJianTieBanApi:
     def __init__(self, http: _HTTP):
@@ -536,12 +640,193 @@ class _DictionaryApi:
         if "query" == "query" and "lang" in kwargs:
             params["lang"] = kwargs["lang"]
         
+        if "query" == "query" and "engine" in kwargs:
+            params["engine"] = kwargs["engine"]
+        
         if "_t" in kwargs:
             params["_t"] = kwargs["_t"]
         disable_cache = kwargs.get("disable_cache")
         if disable_cache is None and "disableCache" in kwargs:
             disable_cache = kwargs["disableCache"]
         path = "/api/v1/dictionary/lookup"
+        
+        return self._http.request(
+            "GET",
+            path,
+            params=params,
+            json=body if body else None,
+            disable_cache=_coerce_optional_bool(disable_cache),
+        )
+    
+    def get_dictionary_suggest(self, **kwargs):
+        r"""词典推荐语
+        想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。
+
+## 功能概述
+传入用户正在输入的前缀 `q`（也兼容参数名 `word`），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。
+
+## 返回内容涵盖
+- **query**：本次实际参与匹配的查询前缀。
+- **count**：返回的候选词数量。
+- **suggestions**：推荐列表数组。每项包含 `word`（候选词）和可选的 `meaning`（简短释义）。
+
+## 使用须知
+**空结果处理**
+当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 `suggestions` 会是一个空数组 `[]`。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+        """
+        params = {}
+        body = {}
+        
+        if "query" == "query" and "q" in kwargs:
+            params["q"] = kwargs["q"]
+        
+        if "query" == "query" and "limit" in kwargs:
+            params["limit"] = kwargs["limit"]
+        
+        if "_t" in kwargs:
+            params["_t"] = kwargs["_t"]
+        disable_cache = kwargs.get("disable_cache")
+        if disable_cache is None and "disableCache" in kwargs:
+            disable_cache = kwargs["disableCache"]
+        path = "/api/v1/dictionary/suggest"
+        
+        return self._http.request(
+            "GET",
+            path,
+            params=params,
+            json=body if body else None,
+            disable_cache=_coerce_optional_bool(disable_cache),
+        )
+    
+
+class _FoodApi:
+    def __init__(self, http: _HTTP):
+        self._http = http
+
+    
+    def get_food_ingredient(self, **kwargs):
+        r"""食材搜索
+        正在开发减脂打卡 App 或是健康饮食工具？只需输入如“白菜”、“鸡胸肉”等日常食材，立刻返回它的热量和健康评级。
+
+## 功能概述
+调用此接口，你将获得一组按相关度排序的食材列表，通常第一页的第一条就是你要找的最佳匹配项。每条结果包含：
+- **食材编码 (`code`)**：食材的唯一标识，用于请求其完整的营养详情。
+- **热量 (`calory`)**：食材每 100 克的基础热量（大卡）。
+- **健康红绿灯 (`health_light`)**：直观的食用建议（1 为绿灯推荐食用，2 为黄灯适量食用，3 为红灯少量食用）。
+        """
+        params = {}
+        body = {}
+        
+        if "query" == "query" and "keyword" in kwargs:
+            params["keyword"] = kwargs["keyword"]
+        
+        if "query" == "query" and "page" in kwargs:
+            params["page"] = kwargs["page"]
+        
+        if "_t" in kwargs:
+            params["_t"] = kwargs["_t"]
+        disable_cache = kwargs.get("disable_cache")
+        if disable_cache is None and "disableCache" in kwargs:
+            disable_cache = kwargs["disableCache"]
+        path = "/api/v1/food/ingredient"
+        
+        return self._http.request(
+            "GET",
+            path,
+            params=params,
+            json=body if body else None,
+            disable_cache=_coerce_optional_bool(disable_cache),
+        )
+    
+    def get_food_ingredient_detail(self, **kwargs):
+        r"""食材营养详情
+        想要精确计算一顿健身餐的碳水和蛋白质？或者为用户提供 GI/GL 升糖指数参考？这个接口能为你提供最详尽的食材营养档案。
+
+## 返回内容涵盖
+- **核心营养素**：热量（大卡/千焦）、蛋白质、脂肪、碳水化合物、膳食纤维、钠含量。
+- **血糖指标**：升糖指数 (`gi`) 与血糖负荷 (`gl`)，非常适合糖尿病饮食管理或低 GI 饮食场景。
+- **饮食评价**：具体的食用健康建议（如“推荐食用”）。
+- **度量单位换算 (`units`)**：提供类似“1 颗 ≈ 89 克 ≈ 12 大卡”的日常单位换算，解决用户“没带厨房秤”的痛点。
+
+## 查询方式二选一
+接口支持传入 `name` (食材名称) 或 `code` (食材编码)。如果直接传入 `name`，系统会自动获取搜索匹配度最高的第一条数据；如果想确保 100% 精确，建议先调用「食材搜索」接口拿到 `code` 后再传入。
+        """
+        params = {}
+        body = {}
+        
+        if "query" == "query" and "name" in kwargs:
+            params["name"] = kwargs["name"]
+        
+        if "query" == "query" and "code" in kwargs:
+            params["code"] = kwargs["code"]
+        
+        if "_t" in kwargs:
+            params["_t"] = kwargs["_t"]
+        disable_cache = kwargs.get("disable_cache")
+        if disable_cache is None and "disableCache" in kwargs:
+            disable_cache = kwargs["disableCache"]
+        path = "/api/v1/food/ingredient/detail"
+        
+        return self._http.request(
+            "GET",
+            path,
+            params=params,
+            json=body if body else None,
+            disable_cache=_coerce_optional_bool(disable_cache),
+        )
+    
+    def get_food_recipe(self, **kwargs):
+        r"""菜谱搜索
+        不知道今晚吃什么？或者想做一个“冰箱里剩什么就查什么”的智能助手？只需输入菜名或任意几样食材，接口就能返回海量的匹配菜谱。
+
+## 功能概述
+搜索结果会返回菜谱的标题、精美封面图以及一个十分重要的 `id` 字段。这个 `id` 是一串特殊的标识符，你不需要关心它的组成规则，只需将它原封不动地传给「菜谱详情」接口，就能调出对应菜谱的详细图文教程。
+        """
+        params = {}
+        body = {}
+        
+        if "query" == "query" and "keyword" in kwargs:
+            params["keyword"] = kwargs["keyword"]
+        
+        if "_t" in kwargs:
+            params["_t"] = kwargs["_t"]
+        disable_cache = kwargs.get("disable_cache")
+        if disable_cache is None and "disableCache" in kwargs:
+            disable_cache = kwargs["disableCache"]
+        path = "/api/v1/food/recipe"
+        
+        return self._http.request(
+            "GET",
+            path,
+            params=params,
+            json=body if body else None,
+            disable_cache=_coerce_optional_bool(disable_cache),
+        )
+    
+    def get_food_recipe_detail(self, **kwargs):
+        r"""菜谱详情
+        拿到菜谱 ID 后，如何展示一份保姆级的做菜教程？这个接口直接为你返回完整的图文步骤。
+
+## 返回内容涵盖
+- **食材用量清单 (`ingredients`)**：精确到具体用量（如“鸡蛋 4个”、“生抽 1勺”），方便用户准备备菜。
+- **分步图文教程 (`steps`)**：将每一步的文字说明与配图按操作顺序排好，便于前端做滑动播放或列表渲染。
+- **附加属性**：菜谱分类、综合评分（满分10分）等周边信息。
+
+## 参数说明
+务必直接复用「菜谱搜索」接口返回的完整 `id` 字符串。不要对其进行截取或修改，否则可能导致无法识别。
+        """
+        params = {}
+        body = {}
+        
+        if "query" == "query" and "id" in kwargs:
+            params["id"] = kwargs["id"]
+        
+        if "_t" in kwargs:
+            params["_t"] = kwargs["_t"]
+        disable_cache = kwargs.get("disable_cache")
+        if disable_cache is None and "disableCache" in kwargs:
+            disable_cache = kwargs["disableCache"]
+        path = "/api/v1/food/recipe/detail"
         
         return self._http.request(
             "GET",
@@ -583,6 +868,40 @@ class _GameApi:
         if disable_cache is None and "disableCache" in kwargs:
             disable_cache = kwargs["disableCache"]
         path = "/api/v1/game/epic-free"
+        
+        return self._http.request(
+            "GET",
+            path,
+            params=params,
+            json=body if body else None,
+            disable_cache=_coerce_optional_bool(disable_cache),
+        )
+    
+    def get_game_minecraft_bedrockstatus(self, **kwargs):
+        r"""查询 MC 基岩版服务器
+        想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。
+
+## 功能概述
+只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。
+
+**离线与缺省字段处理**
+当目标服务器离线或无法连通时，响应体中仅会返回 `online: false`，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。
+
+**延迟与测速**
+响应中的 `latency_ms` 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+        """
+        params = {}
+        body = {}
+        
+        if "query" == "query" and "server" in kwargs:
+            params["server"] = kwargs["server"]
+        
+        if "_t" in kwargs:
+            params["_t"] = kwargs["_t"]
+        disable_cache = kwargs.get("disable_cache")
+        if disable_cache is None and "disableCache" in kwargs:
+            disable_cache = kwargs["disableCache"]
+        path = "/api/v1/game/minecraft/bedrockstatus"
         
         return self._http.request(
             "GET",
@@ -921,6 +1240,8 @@ class _ImageApi:
 ## 参数说明
 `resolution` 默认是 `4k`。
 `format` 默认是 `image`。
+
+> 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
         """
         params = {}
         body = {}
@@ -933,6 +1254,9 @@ class _ImageApi:
         
         if "query" == "query" and "resolution" in kwargs:
             params["resolution"] = kwargs["resolution"]
+        
+        if "query" == "query" and "market" in kwargs:
+            params["market"] = kwargs["market"]
         
         if "query" == "query" and "format" in kwargs:
             params["format"] = kwargs["format"]
@@ -967,6 +1291,8 @@ class _ImageApi:
 `resolution` 默认是 `4k`。
 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。
 当传了 `date` 以后，`page` 和 `page_size` 不生效。
+
+> 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
         """
         params = {}
         body = {}
@@ -1266,6 +1592,77 @@ class _ImageApi:
             disable_cache=_coerce_optional_bool(disable_cache),
         )
     
+    def post_image_matting(self, **kwargs):
+        r"""图片抠图（背景移除）
+        还在用套索工具一点点抠图？或者想给应用加个一键制作证件照的功能？这个接口能帮你全自动识别图片主体，瞬间剥离复杂背景。
+
+## 功能概述
+只需提供一张图片，接口会在云端跑强大的分割模型，并直接返回处理好的结果。接口支持高度的定制化，你可以：
+- **选择分割模型 (`model`)**：根据图片类型，在“通用”、“轻量快速”、“人像特化”及“高锐利度边缘”等模型之间自由切换。
+- **自定义输出内容 (`output`)**：默认返回一张清爽的透明背景主体图（`cutout`）。如果需要做进一步的设计处理，你也可以选择获取灰度的 alpha 蒙版（`mask`），或是直接将主体合成到指定的纯色背景上（`background`）。
+- **细节精修**：提供 `threshold` (二值化去半透明) 与 `feather_px` (高斯羽化) 两种精修参数，让抠出来的边缘更自然贴合。
+
+## 使用须知
+**互斥的图片输入**：为了防止冲突，`file`、`url` 和 `image_base64` 三种输入方式只能选择其中一种进行提交。
+
+**输出格式限制**：如果你指定了输出图片格式为 `jpeg`，由于 JPEG 不支持透明通道，因此你必须同时将输出模式设置为 `output=background`，否则请求会报错。
+
+**大小限制**：单张上传的图片大小上限为 16MB。
+        """
+        params = {}
+        data = {}
+        files = {}
+        
+        if "_t" in kwargs:
+            params["_t"] = kwargs["_t"]
+        
+        if "background_color" in kwargs:
+            data["background_color"] = _stringify_form_value(kwargs["background_color"])
+        
+        if "feather_px" in kwargs:
+            data["feather_px"] = _stringify_form_value(kwargs["feather_px"])
+        
+        if "file" in kwargs:
+            files["file"] = _prepare_file_value(kwargs["file"])
+        
+        if "image_base64" in kwargs:
+            data["image_base64"] = _stringify_form_value(kwargs["image_base64"])
+        
+        if "image_name" in kwargs:
+            data["image_name"] = _stringify_form_value(kwargs["image_name"])
+        
+        if "jpeg_quality" in kwargs:
+            data["jpeg_quality"] = _stringify_form_value(kwargs["jpeg_quality"])
+        
+        if "model" in kwargs:
+            data["model"] = _stringify_form_value(kwargs["model"])
+        
+        if "out_format" in kwargs:
+            data["out_format"] = _stringify_form_value(kwargs["out_format"])
+        
+        if "output" in kwargs:
+            data["output"] = _stringify_form_value(kwargs["output"])
+        
+        if "threshold" in kwargs:
+            data["threshold"] = _stringify_form_value(kwargs["threshold"])
+        
+        if "url" in kwargs:
+            data["url"] = _stringify_form_value(kwargs["url"])
+        
+        disable_cache = kwargs.get("disable_cache")
+        if disable_cache is None and "disableCache" in kwargs:
+            disable_cache = kwargs["disableCache"]
+        path = "/api/v1/image/matting"
+        
+        return self._http.request(
+            "POST",
+            path,
+            params=params,
+            data=data or None,
+            files=files or None,
+            disable_cache=_coerce_optional_bool(disable_cache),
+        )
+    
     def post_image_motou(self, **kwargs):
         r"""生成摸摸头GIF
         除了使用QQ头像，你还可以通过上传自己的图片或提供图片URL来制作独一无二的摸摸头GIF。
@@ -1503,7 +1900,10 @@ class _MiscApi:
         想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！
 
 ## 功能概述
-通过指定月份和日期，获取该日发生的程序员相关历史事件。同样使用AI智能筛选，确保事件的相关性和重要性。
+这是一个“历史上的今天”接口：按你指定的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，年份不作为查询条件。
+
+## 数据范围
+收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
         """
         params = {}
         body = {}
@@ -1534,7 +1934,10 @@ class _MiscApi:
         想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！
 
 ## 功能概述
-我们使用AI智能筛选从海量历史事件中挑选出与程序员、计算机科学相关的重要事件。每个事件都经过重要性评分和相关性评分，确保内容质量。
+这是一个“历史上的今天”接口：按服务器当天的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，并非只返回今年发生的事件。
+
+## 数据范围
+收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
         """
         params = {}
         body = {}
@@ -1642,6 +2045,9 @@ class _MiscApi:
         if "query" == "query" and "holiday_type" in kwargs:
             params["holiday_type"] = kwargs["holiday_type"]
         
+        if "query" == "query" and "region" in kwargs:
+            params["region"] = kwargs["region"]
+        
         if "query" == "query" and "include_nearby" in kwargs:
             params["include_nearby"] = kwargs["include_nearby"]
         
@@ -1683,6 +2089,9 @@ class _MiscApi:
 
 ### 搜索模式
 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。
+
+> [!NOTE]
+> 返回的 `update_time` 统一为 UTC 时间，采用 ISO 8601 格式并以 `Z` 结尾（例如 `2026-03-20T21:39:16.000Z`）。如需按北京时间展示，请自行 +8 小时。
         """
         params = {}
         body = {}
@@ -1826,7 +2235,7 @@ class _MiscApi:
         想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。
 
 ## 功能概述
-提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）以及所属的运营商信息。
+提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）、所属的运营商信息，以及归属城市的电话区号（`area_code`）。
         """
         params = {}
         body = {}
@@ -2018,6 +2427,9 @@ class _MiscApi:
         if "query" == "query" and "phone" in kwargs:
             params["phone"] = kwargs["phone"]
         
+        if "query" == "query" and "refresh" in kwargs:
+            params["refresh"] = kwargs["refresh"]
+        
         if "_t" in kwargs:
             params["_t"] = kwargs["_t"]
         disable_cache = kwargs.get("disable_cache")
@@ -2049,7 +2461,7 @@ class _MiscApi:
 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据）
 - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据）
 - `hourly=true`：逐小时预报（24小时）
-- `minutely=true`：分钟级降水预报（仅国内城市，精确到2分钟）
+- `minutely=true`：分钟级降水预报（国内城市精确到2分钟；国际城市通常为15分钟粒度，部分欧洲城市可达5分钟）
 - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）
 
 ## 天气字段说明
@@ -2476,6 +2888,8 @@ class _NetworkApi:
 - **JSON格式化**：`GET /api/v1/network/whois?domain=google.com&format=json`
   - 返回一个JSON对象，`whois` 字段为解析后的JSON对象，包含WHOIS信息中的键值对。
 
+无论哪种格式，响应都会带上 `registered` 布尔值，用来直接判断域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。
+
 这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
         """
         params = {}
@@ -2561,6 +2975,93 @@ class _PoemApi:
             disable_cache=_coerce_optional_bool(disable_cache),
         )
     
+    def get_saying_daily(self, **kwargs):
+        r"""每日一言
+        返回与当前日期及调用凭证绑定的确定性每日语料。
+        """
+        params = {}
+        body = {}
+        
+        if "query" == "query" and "source" in kwargs:
+            params["source"] = kwargs["source"]
+        
+        if "query" == "query" and "category" in kwargs:
+            params["category"] = kwargs["category"]
+        
+        if "query" == "query" and "tag" in kwargs:
+            params["tag"] = kwargs["tag"]
+        
+        if "_t" in kwargs:
+            params["_t"] = kwargs["_t"]
+        disable_cache = kwargs.get("disable_cache")
+        if disable_cache is None and "disableCache" in kwargs:
+            disable_cache = kwargs["disableCache"]
+        path = "/api/v1/saying/daily"
+        
+        return self._http.request(
+            "GET",
+            path,
+            params=params,
+            json=body if body else None,
+            disable_cache=_coerce_optional_bool(disable_cache),
+        )
+    
+    def get_saying_list(self, **kwargs):
+        r"""一言语料库目录
+        返回可用的语料库、分类与标签目录。
+        """
+        params = {}
+        body = {}
+        
+        if "query" == "query" and "source" in kwargs:
+            params["source"] = kwargs["source"]
+        
+        if "_t" in kwargs:
+            params["_t"] = kwargs["_t"]
+        disable_cache = kwargs.get("disable_cache")
+        if disable_cache is None and "disableCache" in kwargs:
+            disable_cache = kwargs["disableCache"]
+        path = "/api/v1/saying/list"
+        
+        return self._http.request(
+            "GET",
+            path,
+            params=params,
+            json=body if body else None,
+            disable_cache=_coerce_optional_bool(disable_cache),
+        )
+    
+    def get_saying_moment(self, **kwargs):
+        r"""按当前时段推荐一言
+        根据当前时间段自动推荐贴合心境的语料。
+        """
+        params = {}
+        body = {}
+        
+        if "query" == "query" and "source" in kwargs:
+            params["source"] = kwargs["source"]
+        
+        if "query" == "query" and "category" in kwargs:
+            params["category"] = kwargs["category"]
+        
+        if "query" == "query" and "tag" in kwargs:
+            params["tag"] = kwargs["tag"]
+        
+        if "_t" in kwargs:
+            params["_t"] = kwargs["_t"]
+        disable_cache = kwargs.get("disable_cache")
+        if disable_cache is None and "disableCache" in kwargs:
+            disable_cache = kwargs["disableCache"]
+        path = "/api/v1/saying/moment"
+        
+        return self._http.request(
+            "GET",
+            path,
+            params=params,
+            json=body if body else None,
+            disable_cache=_coerce_optional_bool(disable_cache),
+        )
+    
     def get_saying_random(self, **kwargs):
         r"""一言（随机/每日/场景/此刻）
         一言接口，返回一条随机语录。通过 `mode` 参数切换四种返回方式，并支持按来源、分类、标签过滤。
@@ -2613,6 +3114,78 @@ class _PoemApi:
         
         return self._http.request(
             "GET",
+            path,
+            params=params,
+            json=body if body else None,
+            disable_cache=_coerce_optional_bool(disable_cache),
+        )
+    
+    def get_saying_recommend(self, **kwargs):
+        r"""按场景推荐一言
+        根据传入的场景参数（scene）推荐匹配的语料。
+        """
+        params = {}
+        body = {}
+        
+        if "query" == "query" and "scene" in kwargs:
+            params["scene"] = kwargs["scene"]
+        
+        if "query" == "query" and "source" in kwargs:
+            params["source"] = kwargs["source"]
+        
+        if "query" == "query" and "category" in kwargs:
+            params["category"] = kwargs["category"]
+        
+        if "query" == "query" and "tag" in kwargs:
+            params["tag"] = kwargs["tag"]
+        
+        if "_t" in kwargs:
+            params["_t"] = kwargs["_t"]
+        disable_cache = kwargs.get("disable_cache")
+        if disable_cache is None and "disableCache" in kwargs:
+            disable_cache = kwargs["disableCache"]
+        path = "/api/v1/saying/recommend"
+        
+        return self._http.request(
+            "GET",
+            path,
+            params=params,
+            json=body if body else None,
+            disable_cache=_coerce_optional_bool(disable_cache),
+        )
+    
+    def post_saying_match(self, **kwargs):
+        r"""按文本关键词匹配一言
+        按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+        """
+        params = {}
+        body = {}
+        
+        if "_t" in kwargs:
+            params["_t"] = kwargs["_t"]
+        
+        if "category" in kwargs:
+            body["category"] = kwargs["category"]
+        
+        if "limit" in kwargs:
+            body["limit"] = kwargs["limit"]
+        
+        if "source" in kwargs:
+            body["source"] = kwargs["source"]
+        
+        if "tag" in kwargs:
+            body["tag"] = kwargs["tag"]
+        
+        if "text" in kwargs:
+            body["text"] = kwargs["text"]
+        
+        disable_cache = kwargs.get("disable_cache")
+        if disable_cache is None and "disableCache" in kwargs:
+            disable_cache = kwargs["disableCache"]
+        path = "/api/v1/saying/match"
+        
+        return self._http.request(
+            "POST",
             path,
             params=params,
             json=body if body else None,
@@ -3104,26 +3677,9 @@ class _SocialApi:
 ## 功能概述
 你只需要提供一个QQ群号（5-12位纯数字），接口就会返回该群的完整公开信息。我们会先验证群号的有效性，确保返回的数据准确可靠。接口响应速度快，数据结构清晰，非常适合集成到各类应用场景中。
 
-## 返回数据说明
-接口会返回以下QQ群的关键信息：
-
-### 基础字段（所有群都有）
-- **群基础信息**: 包括群号、群名称，让你能够准确识别和展示群聊
-- **视觉素材**: 提供群头像URL（支持多种尺寸），可直接用于在你的界面中展示群聊图标
-- **群介绍资料**: 包含群描述/简介和群标签，帮助用户了解群聊的主题和特色
-- **便捷入口**: 返回加群链接（二维码URL），方便用户一键加入感兴趣的群聊
-- **成员统计**: 当前成员数和最大成员数，直观了解群规模
-- **数据时效**: 提供最后更新时间戳，让你了解数据的新鲜度
-
-### 扩展字段（部分群有）
-- **活跃度**: 活跃成员数量（可选）
-- **群主信息**: 群主QQ号和UID（可选）
-- **时间信息**: 建群时间戳和格式化时间（可选）
-- **群等级**: 群等级数值（可选）
-- **群公告**: 群公告/简介内容（可选）
-- **认证信息**: 官方认证类型和说明（可选）
-
-所有返回的数据都遵循标准的JSON格式，字段命名清晰，便于解析和使用。扩展字段仅在数据可用时返回，保持响应体精简。
+> [!TIP]
+> 加群链接与二维码目前仅支持移动端。
+> 建议引导用户使用手机 QQ 扫描 `join_qrcode` 加入。
         """
         params = {}
         body = {}
@@ -3148,16 +3704,13 @@ class _SocialApi:
     
     def get_social_qq_userinfo(self, **kwargs):
         r"""查询 QQ 信息
-        通过 QQ 号查询用户资料，返回头像、昵称、个性签名、等级和 VIP 信息。
+        通过 QQ 号查询用户资料，返回头像、昵称、个性签名、等级等公开信息。
 
 ## 功能概述
 这个接口适合用在用户资料展示、头像卡片、账号绑定结果展示等场景。若用户把 QQ 等级设为隐藏，`qq_level` 会返回 `null`。
 
-## 数据字段说明
-- **基础信息**: 昵称、个性签名、头像、年龄、性别
-- **联系信息**: QQ 邮箱、个性域名（QID）
-- **等级信息**: QQ 等级、VIP 状态和等级
-- **时间信息**: 注册时间、最后更新时间
+> [!NOTE]
+> `reg_time` 为账号的官方原始注册时间。部分早期或特殊 QQ 账号返回的时间戳可能较早（如 1999-01-01 或 2001-01-01），取决于账号自身的历史记录。
         """
         params = {}
         body = {}
@@ -3186,6 +3739,53 @@ class _StatusApi:
         self._http = http
 
     
+    def get_status_info(self, **kwargs):
+        r"""获取应用版本信息
+        获取 UAPI 后端服务的版本号、Go 版本及运行平台等公开基本信息。
+        """
+        params = {}
+        body = {}
+        
+        if "_t" in kwargs:
+            params["_t"] = kwargs["_t"]
+        disable_cache = kwargs.get("disable_cache")
+        if disable_cache is None and "disableCache" in kwargs:
+            disable_cache = kwargs["disableCache"]
+        path = "/api/v1/status/info"
+        
+        return self._http.request(
+            "GET",
+            path,
+            params=params,
+            json=body if body else None,
+            disable_cache=_coerce_optional_bool(disable_cache),
+        )
+    
+    def get_status_overview(self, **kwargs):
+        r"""获取公开状态概览
+        获取系统整体健康状态、服务状态、接口分类与可用性历史。
+        """
+        params = {}
+        body = {}
+        
+        if "query" == "query" and "days" in kwargs:
+            params["days"] = kwargs["days"]
+        
+        if "_t" in kwargs:
+            params["_t"] = kwargs["_t"]
+        disable_cache = kwargs.get("disable_cache")
+        if disable_cache is None and "disableCache" in kwargs:
+            disable_cache = kwargs["disableCache"]
+        path = "/api/v1/status/overview"
+        
+        return self._http.request(
+            "GET",
+            path,
+            params=params,
+            json=body if body else None,
+            disable_cache=_coerce_optional_bool(disable_cache),
+        )
+    
     def get_status_ratelimit(self, **kwargs):
         r"""限流状态
         想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。
@@ -3198,6 +3798,8 @@ class _StatusApi:
 
 ### 认证方式
 请在请求头中添加 `Authorization: Bearer <你的API密钥>`。
+
+> 注意：该接口在 `uapipro` 中属于 `ManagementStatus` 权限，仅限管理密钥（`Authorization: Bearer <management_key>`）调用，普通用户 API Key 无法访问。
         """
         params = {}
         body = {}
@@ -4146,6 +4748,73 @@ class _WebparseApi:
         )
     
 
+class _DaiMaZhiXingApi:
+    def __init__(self, http: _HTTP):
+        self._http = http
+
+    
+    def post_execution_run(self, **kwargs):
+        r"""在线运行代码
+        想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。
+
+## 功能概述
+提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（`stdout`）、标准错误（`stderr`）以及程序的运行耗时和退出状态。
+
+**灵活的输入控制**
+你可以通过 `stdin` 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。
+
+**安全受控的网络策略**
+代码默认在断网的封闭环境下运行（`offline` 模式）。如果用户的代码需要拉取外部数据，你可以开启 `public` 模式，并严格限制允许访问的公网主机（如 `api.github.com`）和端口，从根源上杜绝恶意网络探测；也可以使用 `internal` 模式自由访问网络。
+
+**第三方库运行包**
+通过 `packs` 参数可以为代码加载常用第三方库（如 Python 的 `requests`、Node 的 `axios` 等），开箱即用，无需安装。
+
+## 使用须知
+> [!IMPORTANT]
+> 接口返回 HTTP `200` 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 `status` 字段来判断结果（`success` 为成功，其余可能为 `compile_error`、`runtime_error` 或 `timeout`）。
+
+**容量限制**：
+- 传入的源代码（`code`）以及标准输入（`stdin`）最大均不可超过 65536 字节（按 UTF-8 编码计算）。
+- 执行超时时间最高可设置为 30000 毫秒（30秒）。
+        """
+        params = {}
+        body = {}
+        
+        if "_t" in kwargs:
+            params["_t"] = kwargs["_t"]
+        
+        if "code" in kwargs:
+            body["code"] = kwargs["code"]
+        
+        if "language" in kwargs:
+            body["language"] = kwargs["language"]
+        
+        if "network" in kwargs:
+            body["network"] = kwargs["network"]
+        
+        if "packs" in kwargs:
+            body["packs"] = kwargs["packs"]
+        
+        if "stdin" in kwargs:
+            body["stdin"] = kwargs["stdin"]
+        
+        if "timeout_ms" in kwargs:
+            body["timeout_ms"] = kwargs["timeout_ms"]
+        
+        disable_cache = kwargs.get("disable_cache")
+        if disable_cache is None and "disableCache" in kwargs:
+            disable_cache = kwargs["disableCache"]
+        path = "/api/v1/execution/run"
+        
+        return self._http.request(
+            "POST",
+            path,
+            params=params,
+            json=body if body else None,
+            disable_cache=_coerce_optional_bool(disable_cache),
+        )
+    
+
 class _MinGanCiShiBieApi:
     def __init__(self, http: _HTTP):
         self._http = http
@@ -4197,7 +4866,7 @@ class _MinGanCiShiBieApi:
 | `results` | array | 分析结果对象的数组。 |
 | `results[].k` | string | 您在请求中提供的原始关键词。 |
 | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 |
-| `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)。 |
+| `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)、`political`(政治敏感)。 |
 | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 |
 | `total` | integer | 本次请求成功分析的关键词总数。 |
       
@@ -4207,6 +4876,9 @@ class _MinGanCiShiBieApi:
         
         if "_t" in kwargs:
             params["_t"] = kwargs["_t"]
+        
+        if "keyword" in kwargs:
+            body["keyword"] = kwargs["keyword"]
         
         if "keywords" in kwargs:
             body["keywords"] = kwargs["keywords"]
@@ -4477,7 +5149,7 @@ class _ShuiYinYuAigcBiaoShiApi:
 - **隐形水印标识**（可选）：在图像像素深层嵌入抗压缩溯源信息。
 
 ## 使用须知
-**必填说明**：根据规范，`content_producer`（服务提供者编码）为必填项。推荐使用本平台配套的 `/watermark/producer-code` 接口快速生成规范的 27 位服务提供者编码。
+**必填说明**：根据规范，`content_producer`（服务提供者编码）为必填项。推荐使用本平台配套的[服务提供者编码生成接口](/docs/api-reference/post-watermark-producer-code)快速生成规范的 27 位服务提供者编码。
 
 **标识组合**：若您需要关闭默认的元数据标识（`skip_metadata=true`），则必须至少开启可见角标或隐形水印中的一项，以保证图片拥有合规标识。
         """

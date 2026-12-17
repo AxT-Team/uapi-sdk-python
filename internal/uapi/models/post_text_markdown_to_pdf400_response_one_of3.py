@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class PostTextMarkdownToPdf400ResponseOneOf3(BaseModel):
     """
-    PostTextMarkdownToPdf400ResponseOneOf3
+    图片地址不支持
     """ # noqa: E501
     code: Optional[StrictStr] = None
     message: Optional[StrictStr] = None

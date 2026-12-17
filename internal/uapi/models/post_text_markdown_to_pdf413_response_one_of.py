@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class PostTextMarkdownToPdf413ResponseOneOf(BaseModel):
     """
-    PostTextMarkdownToPdf413ResponseOneOf
+    Markdown 文本过大
     """ # noqa: E501
     code: Optional[StrictStr] = None
     message: Optional[StrictStr] = None

@@ -20,6 +20,7 @@ from pydantic import Field, StrictBytes, StrictStr, field_validator
 from typing import Optional, Tuple, Union
 from typing_extensions import Annotated
 from uapi.models.get_dictionary_lookup200_response import GetDictionaryLookup200Response
+from uapi.models.get_dictionary_suggest200_response import GetDictionarySuggest200Response
 
 from uapi.api_client import ApiClient, RequestSerialized
 from uapi.api_response import ApiResponse
@@ -333,6 +334,7 @@ class DictionaryApi:
         self,
         word: Annotated[StrictStr, Field(description="要查询的英文单词，长度不超过 64 个字符。")],
         lang: Annotated[Optional[StrictStr], Field(description="目标语种。目前仅支持 en（默认）。")] = None,
+        engine: Annotated[Optional[StrictStr], Field(description="查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -354,6 +356,8 @@ class DictionaryApi:
         :type word: str
         :param lang: 目标语种。目前仅支持 en（默认）。
         :type lang: str
+        :param engine: 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。
+        :type engine: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -379,6 +383,7 @@ class DictionaryApi:
         _param = self._get_dictionary_lookup_serialize(
             word=word,
             lang=lang,
+            engine=engine,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -407,6 +412,7 @@ class DictionaryApi:
         self,
         word: Annotated[StrictStr, Field(description="要查询的英文单词，长度不超过 64 个字符。")],
         lang: Annotated[Optional[StrictStr], Field(description="目标语种。目前仅支持 en（默认）。")] = None,
+        engine: Annotated[Optional[StrictStr], Field(description="查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -428,6 +434,8 @@ class DictionaryApi:
         :type word: str
         :param lang: 目标语种。目前仅支持 en（默认）。
         :type lang: str
+        :param engine: 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。
+        :type engine: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -453,6 +461,7 @@ class DictionaryApi:
         _param = self._get_dictionary_lookup_serialize(
             word=word,
             lang=lang,
+            engine=engine,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -481,6 +490,7 @@ class DictionaryApi:
         self,
         word: Annotated[StrictStr, Field(description="要查询的英文单词，长度不超过 64 个字符。")],
         lang: Annotated[Optional[StrictStr], Field(description="目标语种。目前仅支持 en（默认）。")] = None,
+        engine: Annotated[Optional[StrictStr], Field(description="查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -502,6 +512,8 @@ class DictionaryApi:
         :type word: str
         :param lang: 目标语种。目前仅支持 en（默认）。
         :type lang: str
+        :param engine: 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。
+        :type engine: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -527,6 +539,7 @@ class DictionaryApi:
         _param = self._get_dictionary_lookup_serialize(
             word=word,
             lang=lang,
+            engine=engine,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -550,6 +563,7 @@ class DictionaryApi:
         self,
         word,
         lang,
+        engine,
         _request_auth,
         _content_type,
         _headers,
@@ -580,6 +594,10 @@ class DictionaryApi:
             
             _query_params.append(('lang', lang))
             
+        if engine is not None:
+            
+            _query_params.append(('engine', engine))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -601,6 +619,291 @@ class DictionaryApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/dictionary/lookup',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_dictionary_suggest(
+        self,
+        q: Annotated[StrictStr, Field(description="要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。")],
+        limit: Annotated[Optional[Annotated[int, Field(le=30, strict=True, ge=0)]], Field(description="最多返回多少条候选词。默认 10，最大 30。")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> GetDictionarySuggest200Response:
+        """词典推荐语
+
+        想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 `q`（也兼容参数名 `word`），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 `word`（候选词）和可选的 `meaning`（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 `suggestions` 会是一个空数组 `[]`。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+
+        :param q: 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。 (required)
+        :type q: str
+        :param limit: 最多返回多少条候选词。默认 10，最大 30。
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_dictionary_suggest_serialize(
+            q=q,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetDictionarySuggest200Response",
+            '400': None,
+            '502': "GetDictionarySuggest502Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_dictionary_suggest_with_http_info(
+        self,
+        q: Annotated[StrictStr, Field(description="要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。")],
+        limit: Annotated[Optional[Annotated[int, Field(le=30, strict=True, ge=0)]], Field(description="最多返回多少条候选词。默认 10，最大 30。")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[GetDictionarySuggest200Response]:
+        """词典推荐语
+
+        想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 `q`（也兼容参数名 `word`），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 `word`（候选词）和可选的 `meaning`（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 `suggestions` 会是一个空数组 `[]`。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+
+        :param q: 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。 (required)
+        :type q: str
+        :param limit: 最多返回多少条候选词。默认 10，最大 30。
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_dictionary_suggest_serialize(
+            q=q,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetDictionarySuggest200Response",
+            '400': None,
+            '502': "GetDictionarySuggest502Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_dictionary_suggest_without_preload_content(
+        self,
+        q: Annotated[StrictStr, Field(description="要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。")],
+        limit: Annotated[Optional[Annotated[int, Field(le=30, strict=True, ge=0)]], Field(description="最多返回多少条候选词。默认 10，最大 30。")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """词典推荐语
+
+        想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 `q`（也兼容参数名 `word`），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 `word`（候选词）和可选的 `meaning`（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 `suggestions` 会是一个空数组 `[]`。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+
+        :param q: 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。 (required)
+        :type q: str
+        :param limit: 最多返回多少条候选词。默认 10，最大 30。
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_dictionary_suggest_serialize(
+            q=q,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetDictionarySuggest200Response",
+            '400': None,
+            '502': "GetDictionarySuggest502Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_dictionary_suggest_serialize(
+        self,
+        q,
+        limit,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if q is not None:
+            
+            _query_params.append(('q', q))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/dictionary/suggest',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

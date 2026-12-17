@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,8 +27,9 @@ class PostSensitiveWordAnalyzeRequest(BaseModel):
     """
     PostSensitiveWordAnalyzeRequest
     """ # noqa: E501
-    keywords: List[Annotated[str, Field(strict=True, max_length=1000)]] = Field(description="要分析的关键词列表，单次最多100个。单条关键词最多1,000字符，总字符数最多20,000。")
-    __properties: ClassVar[List[str]] = ["keywords"]
+    keyword: Optional[Annotated[str, Field(strict=True, max_length=1000)]] = Field(default=None, description="要分析的单个关键词。最长 1,000 字符。")
+    keywords: Optional[List[StrictStr]] = Field(default=None, description="待分析的关键词列表（兼容批量模式，单条最多 1000 字符，整次请求合计最多 20000 字符；若同时传入 keyword 则优先使用 keyword）。")
+    __properties: ClassVar[List[str]] = ["keyword", "keywords"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -81,6 +82,7 @@ class PostSensitiveWordAnalyzeRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "keyword": obj.get("keyword"),
             "keywords": obj.get("keywords")
         })
         return _obj

@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class GetWebTomarkdownAsyncStatus200ResponseAnyOf1(BaseModel):
     """
-    GetWebTomarkdownAsyncStatus200ResponseAnyOf1
+    任务处理中
     """ # noqa: E501
     created_at: Optional[StrictStr] = None
     elapsed: Optional[Union[StrictFloat, StrictInt]] = None

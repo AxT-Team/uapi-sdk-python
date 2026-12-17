@@ -40,6 +40,13 @@ class TestDictionaryApi(unittest.TestCase):
         """
         pass
 
+    def test_get_dictionary_suggest(self) -> None:
+        """Test case for get_dictionary_suggest
+
+        词典推荐语
+        """
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

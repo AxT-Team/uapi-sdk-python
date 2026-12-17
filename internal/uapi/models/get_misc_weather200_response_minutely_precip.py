@@ -17,20 +17,21 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from uapi.models.get_misc_weather200_response_minutely_precip_data_inner import GetMiscWeather200ResponseMinutelyPrecipDataInner
 from typing import Optional, Set
 from typing_extensions import Self
 
 class GetMiscWeather200ResponseMinutelyPrecip(BaseModel):
     """
-    分钟级降水预报（minutely=true 时返回，仅国内城市可用，精确到2分钟）
+    分钟级降水预报（minutely=true 时返回）。国内城市精确到2分钟，国际城市通常为15分钟粒度，部分欧洲城市可达5分钟
     """ # noqa: E501
-    data: Optional[List[GetMiscWeather200ResponseMinutelyPrecipDataInner]] = Field(default=None, description="精确到2分钟的数据点")
+    data: Optional[List[GetMiscWeather200ResponseMinutelyPrecipDataInner]] = Field(default=None, description="分钟级降水数据点，相邻点间隔见 granularity_minutes")
+    granularity_minutes: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="相邻数据点的时间间隔（分钟）。国内城市为1-2分钟，国际城市通常为15分钟，部分欧洲城市为5分钟")
     summary: Optional[StrictStr] = Field(default=None, description="降水描述")
     update_time: Optional[StrictStr] = Field(default=None, description="更新时间")
-    __properties: ClassVar[List[str]] = ["data", "summary", "update_time"]
+    __properties: ClassVar[List[str]] = ["data", "granularity_minutes", "summary", "update_time"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -91,6 +92,7 @@ class GetMiscWeather200ResponseMinutelyPrecip(BaseModel):
 
         _obj = cls.model_validate({
             "data": [GetMiscWeather200ResponseMinutelyPrecipDataInner.from_dict(_item) for _item in obj["data"]] if obj.get("data") is not None else None,
+            "granularity_minutes": obj.get("granularity_minutes"),
             "summary": obj.get("summary"),
             "update_time": obj.get("update_time")
         })

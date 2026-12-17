@@ -26,10 +26,11 @@ class GetMiscPhoneinfo200Response(BaseModel):
     """
     GetMiscPhoneinfo200Response
     """ # noqa: E501
+    area_code: Optional[StrictStr] = Field(default=None, description="归属城市的固定电话区号，带前导 0 的字符串（如 `010`、`0755`）。直辖市统一返回北京 `010`、上海 `021`、天津 `022`、重庆 `023`；港澳台、特殊号段或无法识别城市时返回空字符串。")
     city: Optional[StrictStr] = None
     province: Optional[StrictStr] = None
     sp: Optional[StrictStr] = Field(default=None, description="运营商名称。")
-    __properties: ClassVar[List[str]] = ["city", "province", "sp"]
+    __properties: ClassVar[List[str]] = ["area_code", "city", "province", "sp"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -82,6 +83,7 @@ class GetMiscPhoneinfo200Response(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "area_code": obj.get("area_code"),
             "city": obj.get("city"),
             "province": obj.get("province"),
             "sp": obj.get("sp")

@@ -25,12 +25,12 @@ from typing_extensions import Self
 
 class GetMiscHotboard200ResponseOneOf(BaseModel):
     """
-    GetMiscHotboard200ResponseOneOf
+    默认模式 / 时光机模式
     """ # noqa: E501
     list: Optional[List[GetMiscHotboard200ResponseOneOfListInner]] = Field(default=None, description="热榜条目列表。")
     snapshot_time: Optional[StrictInt] = Field(default=None, description="时光机模式返回的快照实际时间戳（毫秒）。当前热榜模式下通常不返回。")
     type: Optional[StrictStr] = None
-    update_time: Optional[StrictStr] = Field(default=None, description="热榜更新时间。时光机模式下对应返回快照的更新时间。")
+    update_time: Optional[StrictStr] = Field(default=None, description="热榜更新时间，UTC 时间（ISO 8601 格式，以 Z 结尾）。时光机模式下对应返回快照的更新时间。")
     __properties: ClassVar[List[str]] = ["list", "snapshot_time", "type", "update_time"]
 
     model_config = ConfigDict(

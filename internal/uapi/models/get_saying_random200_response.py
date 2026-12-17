@@ -17,24 +17,24 @@ import json
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
-from uapi.models.daily_recommend_moment import DailyRecommendMoment
-from uapi.models.random import Random
+from uapi.models.get_saying_random200_response_one_of import GetSayingRandom200ResponseOneOf
+from uapi.models.get_saying_random200_response_one_of1 import GetSayingRandom200ResponseOneOf1
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-GETSAYINGRANDOM200RESPONSE_ONE_OF_SCHEMAS = ["DailyRecommendMoment", "Random"]
+GETSAYINGRANDOM200RESPONSE_ONE_OF_SCHEMAS = ["GetSayingRandom200ResponseOneOf", "GetSayingRandom200ResponseOneOf1"]
 
 class GetSayingRandom200Response(BaseModel):
     """
     GetSayingRandom200Response
     """
-    # data type: Random
-    oneof_schema_1_validator: Optional[Random] = None
-    # data type: DailyRecommendMoment
-    oneof_schema_2_validator: Optional[DailyRecommendMoment] = None
-    actual_instance: Optional[Union[DailyRecommendMoment, Random]] = None
-    one_of_schemas: Set[str] = { "DailyRecommendMoment", "Random" }
+    # data type: GetSayingRandom200ResponseOneOf
+    oneof_schema_1_validator: Optional[GetSayingRandom200ResponseOneOf] = None
+    # data type: GetSayingRandom200ResponseOneOf1
+    oneof_schema_2_validator: Optional[GetSayingRandom200ResponseOneOf1] = None
+    actual_instance: Optional[Union[GetSayingRandom200ResponseOneOf, GetSayingRandom200ResponseOneOf1]] = None
+    one_of_schemas: Set[str] = { "GetSayingRandom200ResponseOneOf", "GetSayingRandom200ResponseOneOf1" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -57,22 +57,22 @@ class GetSayingRandom200Response(BaseModel):
         instance = GetSayingRandom200Response.model_construct()
         error_messages = []
         match = 0
-        # validate data type: Random
-        if not isinstance(v, Random):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `Random`")
+        # validate data type: GetSayingRandom200ResponseOneOf
+        if not isinstance(v, GetSayingRandom200ResponseOneOf):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GetSayingRandom200ResponseOneOf`")
         else:
             match += 1
-        # validate data type: DailyRecommendMoment
-        if not isinstance(v, DailyRecommendMoment):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `DailyRecommendMoment`")
+        # validate data type: GetSayingRandom200ResponseOneOf1
+        if not isinstance(v, GetSayingRandom200ResponseOneOf1):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GetSayingRandom200ResponseOneOf1`")
         else:
             match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in GetSayingRandom200Response with oneOf schemas: DailyRecommendMoment, Random. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in GetSayingRandom200Response with oneOf schemas: GetSayingRandom200ResponseOneOf, GetSayingRandom200ResponseOneOf1. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in GetSayingRandom200Response with oneOf schemas: DailyRecommendMoment, Random. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in GetSayingRandom200Response with oneOf schemas: GetSayingRandom200ResponseOneOf, GetSayingRandom200ResponseOneOf1. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -87,25 +87,25 @@ class GetSayingRandom200Response(BaseModel):
         error_messages = []
         match = 0
 
-        # deserialize data into Random
+        # deserialize data into GetSayingRandom200ResponseOneOf
         try:
-            instance.actual_instance = Random.from_json(json_str)
+            instance.actual_instance = GetSayingRandom200ResponseOneOf.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into DailyRecommendMoment
+        # deserialize data into GetSayingRandom200ResponseOneOf1
         try:
-            instance.actual_instance = DailyRecommendMoment.from_json(json_str)
+            instance.actual_instance = GetSayingRandom200ResponseOneOf1.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into GetSayingRandom200Response with oneOf schemas: DailyRecommendMoment, Random. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into GetSayingRandom200Response with oneOf schemas: GetSayingRandom200ResponseOneOf, GetSayingRandom200ResponseOneOf1. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into GetSayingRandom200Response with oneOf schemas: DailyRecommendMoment, Random. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into GetSayingRandom200Response with oneOf schemas: GetSayingRandom200ResponseOneOf, GetSayingRandom200ResponseOneOf1. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -119,7 +119,7 @@ class GetSayingRandom200Response(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], DailyRecommendMoment, Random]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], GetSayingRandom200ResponseOneOf, GetSayingRandom200ResponseOneOf1]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

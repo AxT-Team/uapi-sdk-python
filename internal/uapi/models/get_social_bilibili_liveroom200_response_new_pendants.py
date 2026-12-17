@@ -77,16 +77,6 @@ class GetSocialBilibiliLiveroom200ResponseNewPendants(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of frame
         if self.frame:
             _dict['frame'] = self.frame.to_dict()
-        # set to None if badge (nullable) is None
-        # and model_fields_set contains the field
-        if self.badge is None and "badge" in self.model_fields_set:
-            _dict['badge'] = None
-
-        # set to None if frame (nullable) is None
-        # and model_fields_set contains the field
-        if self.frame is None and "frame" in self.model_fields_set:
-            _dict['frame'] = None
-
         return _dict
 
     @classmethod

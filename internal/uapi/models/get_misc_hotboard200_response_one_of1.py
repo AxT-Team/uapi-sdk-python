@@ -25,7 +25,7 @@ from typing_extensions import Self
 
 class GetMiscHotboard200ResponseOneOf1(BaseModel):
     """
-    GetMiscHotboard200ResponseOneOf1
+    搜索模式
     """ # noqa: E501
     count: Optional[StrictInt] = Field(default=None, description="匹配到的结果数量。")
     keyword: Optional[StrictStr] = Field(default=None, description="搜索关键词。")

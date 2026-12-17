@@ -44,10 +44,10 @@ class GetSocialQqUserinfo200Response(BaseModel):
     privilege_icons: Optional[GetSocialQqUserinfo200ResponsePrivilegeIcons] = None
     qid: Optional[StrictStr] = Field(default=None, description="QQ个性域名")
     qq: Optional[StrictStr] = Field(default=None, description="QQ号")
-    qq_level: Optional[StrictInt] = Field(default=None, description="QQ等级。用户隐藏时返回 null")
-    reg_time: Optional[StrictStr] = Field(default=None, description="注册时间（ISO 8601格式）")
+    qq_level: Optional[Any] = Field(default=None, description="QQ等级。用户隐藏时返回 null")
+    reg_time: Optional[StrictStr] = Field(default=None, description="QQ 注册时间（ISO 8601 格式）")
     sex: Optional[StrictStr] = Field(default=None, description="性别")
-    video_vip_level: Optional[StrictInt] = Field(default=None, description="腾讯影视会员等级（可选）")
+    video_vip_level: Optional[StrictInt] = Field(default=None, description="腾讯影视会员等级（可选）。不需要额外传参；当上游未返回或等级为 0 时，该字段会省略")
     vip_level: Optional[StrictInt] = Field(default=None, description="VIP等级")
     vip_status: Optional[StrictInt] = Field(default=None, description="会员开通状态")
     vip_type: Optional[StrictInt] = Field(default=None, description="会员类型")

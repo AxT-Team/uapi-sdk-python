@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class GetWebTomarkdownAsyncStatus200ResponseAnyOf3(BaseModel):
     """
-    GetWebTomarkdownAsyncStatus200ResponseAnyOf3
+    任务失败
     """ # noqa: E501
     completed_at: Optional[StrictStr] = None
     created_at: Optional[StrictStr] = None

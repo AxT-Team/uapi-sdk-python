@@ -16,13 +16,14 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictBool, StrictBytes, StrictInt, StrictStr, field_validator
+from pydantic import Field, StrictBool, StrictBytes, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Optional, Tuple, Union
 from typing_extensions import Annotated
 from uapi.models.get_image_bing_daily_history200_response import GetImageBingDailyHistory200Response
 from uapi.models.get_image_tobase64200_response import GetImageTobase64200Response
 from uapi.models.post_image_frombase64200_response import PostImageFrombase64200Response
 from uapi.models.post_image_frombase64_request import PostImageFrombase64Request
+from uapi.models.post_image_matting200_response import PostImageMatting200Response
 from uapi.models.post_image_nsfw200_response import PostImageNsfw200Response
 from uapi.models.post_image_ocr200_response import PostImageOcr200Response
 from uapi.models.post_image_speechless_request import PostImageSpeechlessRequest
@@ -354,7 +355,7 @@ class ImageApi:
         if 'Accept' not in _header_params:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
-                    'image/png', 
+                    'image/*', 
                     'application/json'
                 ]
             )
@@ -388,6 +389,7 @@ class ImageApi:
         var_date: Annotated[Optional[StrictStr], Field(description="壁纸日期，格式是 `YYYY-MM-DD`。不传时返回当天壁纸。")] = None,
         random: Annotated[Optional[StrictBool], Field(description="是否每次请求随机返回一张历史壁纸。传 `true` 时生效；不能和 `date` 同时使用。不传或传 `false` 时保持默认当天/指定日期逻辑。")] = None,
         resolution: Annotated[Optional[StrictStr], Field(description="返回图片的目标分辨率。可以传 `4k` 或 `1080`，不传时默认是 `4k`。")] = None,
+        market: Annotated[Optional[StrictStr], Field(description="壁纸地区。不传时默认 `zh-CN`。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 `random` 同时使用；副标题、说明文案和问答信息可能为空。")] = None,
         format: Annotated[Optional[StrictStr], Field(description="响应格式。可以传 `image`、`json` 或 `redirect`。不传时默认是 `image`。")] = None,
         _request_timeout: Union[
             None,
@@ -404,7 +406,7 @@ class ImageApi:
     ) -> bytearray:
         """获取必应每日壁纸
 
-        这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。
+        这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
 
         :param var_date: 壁纸日期，格式是 `YYYY-MM-DD`。不传时返回当天壁纸。
         :type var_date: str
@@ -412,6 +414,8 @@ class ImageApi:
         :type random: bool
         :param resolution: 返回图片的目标分辨率。可以传 `4k` 或 `1080`，不传时默认是 `4k`。
         :type resolution: str
+        :param market: 壁纸地区。不传时默认 `zh-CN`。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 `random` 同时使用；副标题、说明文案和问答信息可能为空。
+        :type market: str
         :param format: 响应格式。可以传 `image`、`json` 或 `redirect`。不传时默认是 `image`。
         :type format: str
         :param _request_timeout: timeout setting for this request. If one
@@ -440,6 +444,7 @@ class ImageApi:
             var_date=var_date,
             random=random,
             resolution=resolution,
+            market=market,
             format=format,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -471,6 +476,7 @@ class ImageApi:
         var_date: Annotated[Optional[StrictStr], Field(description="壁纸日期，格式是 `YYYY-MM-DD`。不传时返回当天壁纸。")] = None,
         random: Annotated[Optional[StrictBool], Field(description="是否每次请求随机返回一张历史壁纸。传 `true` 时生效；不能和 `date` 同时使用。不传或传 `false` 时保持默认当天/指定日期逻辑。")] = None,
         resolution: Annotated[Optional[StrictStr], Field(description="返回图片的目标分辨率。可以传 `4k` 或 `1080`，不传时默认是 `4k`。")] = None,
+        market: Annotated[Optional[StrictStr], Field(description="壁纸地区。不传时默认 `zh-CN`。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 `random` 同时使用；副标题、说明文案和问答信息可能为空。")] = None,
         format: Annotated[Optional[StrictStr], Field(description="响应格式。可以传 `image`、`json` 或 `redirect`。不传时默认是 `image`。")] = None,
         _request_timeout: Union[
             None,
@@ -487,7 +493,7 @@ class ImageApi:
     ) -> ApiResponse[bytearray]:
         """获取必应每日壁纸
 
-        这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。
+        这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
 
         :param var_date: 壁纸日期，格式是 `YYYY-MM-DD`。不传时返回当天壁纸。
         :type var_date: str
@@ -495,6 +501,8 @@ class ImageApi:
         :type random: bool
         :param resolution: 返回图片的目标分辨率。可以传 `4k` 或 `1080`，不传时默认是 `4k`。
         :type resolution: str
+        :param market: 壁纸地区。不传时默认 `zh-CN`。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 `random` 同时使用；副标题、说明文案和问答信息可能为空。
+        :type market: str
         :param format: 响应格式。可以传 `image`、`json` 或 `redirect`。不传时默认是 `image`。
         :type format: str
         :param _request_timeout: timeout setting for this request. If one
@@ -523,6 +531,7 @@ class ImageApi:
             var_date=var_date,
             random=random,
             resolution=resolution,
+            market=market,
             format=format,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -554,6 +563,7 @@ class ImageApi:
         var_date: Annotated[Optional[StrictStr], Field(description="壁纸日期，格式是 `YYYY-MM-DD`。不传时返回当天壁纸。")] = None,
         random: Annotated[Optional[StrictBool], Field(description="是否每次请求随机返回一张历史壁纸。传 `true` 时生效；不能和 `date` 同时使用。不传或传 `false` 时保持默认当天/指定日期逻辑。")] = None,
         resolution: Annotated[Optional[StrictStr], Field(description="返回图片的目标分辨率。可以传 `4k` 或 `1080`，不传时默认是 `4k`。")] = None,
+        market: Annotated[Optional[StrictStr], Field(description="壁纸地区。不传时默认 `zh-CN`。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 `random` 同时使用；副标题、说明文案和问答信息可能为空。")] = None,
         format: Annotated[Optional[StrictStr], Field(description="响应格式。可以传 `image`、`json` 或 `redirect`。不传时默认是 `image`。")] = None,
         _request_timeout: Union[
             None,
@@ -570,7 +580,7 @@ class ImageApi:
     ) -> RESTResponseType:
         """获取必应每日壁纸
 
-        这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。
+        这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
 
         :param var_date: 壁纸日期，格式是 `YYYY-MM-DD`。不传时返回当天壁纸。
         :type var_date: str
@@ -578,6 +588,8 @@ class ImageApi:
         :type random: bool
         :param resolution: 返回图片的目标分辨率。可以传 `4k` 或 `1080`，不传时默认是 `4k`。
         :type resolution: str
+        :param market: 壁纸地区。不传时默认 `zh-CN`。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 `random` 同时使用；副标题、说明文案和问答信息可能为空。
+        :type market: str
         :param format: 响应格式。可以传 `image`、`json` 或 `redirect`。不传时默认是 `image`。
         :type format: str
         :param _request_timeout: timeout setting for this request. If one
@@ -606,6 +618,7 @@ class ImageApi:
             var_date=var_date,
             random=random,
             resolution=resolution,
+            market=market,
             format=format,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -632,6 +645,7 @@ class ImageApi:
         var_date,
         random,
         resolution,
+        market,
         format,
         _request_auth,
         _content_type,
@@ -667,6 +681,10 @@ class ImageApi:
             
             _query_params.append(('resolution', resolution))
             
+        if market is not None:
+            
+            _query_params.append(('market', market))
+            
         if format is not None:
             
             _query_params.append(('format', format))
@@ -680,7 +698,7 @@ class ImageApi:
         if 'Accept' not in _header_params:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
-                    'image/jpeg', 
+                    'image/webp', 
                     'application/json'
                 ]
             )
@@ -730,7 +748,7 @@ class ImageApi:
     ) -> GetImageBingDailyHistory200Response:
         """查询必应壁纸历史
 
-        这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。
+        这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
 
         :param var_date: 壁纸日期，格式是 `YYYY-MM-DD`。传了以后会按日期精确查询，并且忽略 `page` 和 `page_size`。
         :type var_date: str
@@ -812,7 +830,7 @@ class ImageApi:
     ) -> ApiResponse[GetImageBingDailyHistory200Response]:
         """查询必应壁纸历史
 
-        这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。
+        这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
 
         :param var_date: 壁纸日期，格式是 `YYYY-MM-DD`。传了以后会按日期精确查询，并且忽略 `page` 和 `page_size`。
         :type var_date: str
@@ -894,7 +912,7 @@ class ImageApi:
     ) -> RESTResponseType:
         """查询必应壁纸历史
 
-        这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。
+        这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
 
         :param var_date: 壁纸日期，格式是 `YYYY-MM-DD`。传了以后会按日期精确查询，并且忽略 `page` 和 `page_size`。
         :type var_date: str
@@ -2211,7 +2229,7 @@ class ImageApi:
         if 'Accept' not in _header_params:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
-                    'image/png', 
+                    'image/*', 
                     'application/json'
                 ]
             )
@@ -2717,7 +2735,7 @@ class ImageApi:
 
         当你需要在前端处理完图片（比如裁剪、加滤镜后），不通过传统表单，而是直接上传图片的场景，这个接口就派上用场了。  ## 功能概述 你只需要将图片的 Base64 编码字符串发送过来，我们就会把它解码、保存为图片文件，并返回一个可供访问的公开 URL。  ## 使用须知  > [!IMPORTANT] > **关于 `imageData` 格式** > 你发送的 `imageData` 字符串必须是完整的 Base64 Data URI 格式，它需要包含 MIME 类型信息，例如 `data:image/png;base64,iVBORw0KGgo...`。缺少 `data:image/...;base64,` 前缀将导致解码失败。
 
-        :param post_image_frombase64_request:  (required)
+        :param post_image_frombase64_request: (required)
         :type post_image_frombase64_request: PostImageFrombase64Request
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2786,7 +2804,7 @@ class ImageApi:
 
         当你需要在前端处理完图片（比如裁剪、加滤镜后），不通过传统表单，而是直接上传图片的场景，这个接口就派上用场了。  ## 功能概述 你只需要将图片的 Base64 编码字符串发送过来，我们就会把它解码、保存为图片文件，并返回一个可供访问的公开 URL。  ## 使用须知  > [!IMPORTANT] > **关于 `imageData` 格式** > 你发送的 `imageData` 字符串必须是完整的 Base64 Data URI 格式，它需要包含 MIME 类型信息，例如 `data:image/png;base64,iVBORw0KGgo...`。缺少 `data:image/...;base64,` 前缀将导致解码失败。
 
-        :param post_image_frombase64_request:  (required)
+        :param post_image_frombase64_request: (required)
         :type post_image_frombase64_request: PostImageFrombase64Request
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2855,7 +2873,7 @@ class ImageApi:
 
         当你需要在前端处理完图片（比如裁剪、加滤镜后），不通过传统表单，而是直接上传图片的场景，这个接口就派上用场了。  ## 功能概述 你只需要将图片的 Base64 编码字符串发送过来，我们就会把它解码、保存为图片文件，并返回一个可供访问的公开 URL。  ## 使用须知  > [!IMPORTANT] > **关于 `imageData` 格式** > 你发送的 `imageData` 字符串必须是完整的 Base64 Data URI 格式，它需要包含 MIME 类型信息，例如 `data:image/png;base64,iVBORw0KGgo...`。缺少 `data:image/...;base64,` 前缀将导致解码失败。
 
-        :param post_image_frombase64_request:  (required)
+        :param post_image_frombase64_request: (required)
         :type post_image_frombase64_request: PostImageFrombase64Request
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2960,6 +2978,444 @@ class ImageApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/image/frombase64',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def post_image_matting(
+        self,
+        background_color: Annotated[Optional[StrictStr], Field(description="合成的底色。仅在 output=background 时生效。")] = None,
+        feather_px: Annotated[Optional[StrictInt], Field(description="对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。")] = None,
+        file: Annotated[Optional[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]]], Field(description="待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。")] = None,
+        image_base64: Annotated[Optional[StrictStr], Field(description="图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。")] = None,
+        image_name: Annotated[Optional[StrictStr], Field(description="自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。")] = None,
+        jpeg_quality: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="JPEG 压缩质量，范围 1 到 100。仅在 out_format=jpeg 时才生效。")] = None,
+        model: Annotated[Optional[StrictStr], Field(description="选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。")] = None,
+        out_format: Annotated[Optional[StrictStr], Field(description="期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。")] = None,
+        output: Annotated[Optional[StrictStr], Field(description="输出内容的形态。不传时默认输出 cutout。")] = None,
+        threshold: Annotated[Optional[Union[StrictFloat, StrictInt]], Field(description="alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。")] = None,
+        url: Annotated[Optional[StrictStr], Field(description="公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> PostImageMatting200Response:
+        """图片抠图（背景移除）
+
+        还在用套索工具一点点抠图？或者想给应用加个一键制作证件照的功能？这个接口能帮你全自动识别图片主体，瞬间剥离复杂背景。  ## 功能概述 只需提供一张图片，接口会在云端跑强大的分割模型，并直接返回处理好的结果。接口支持高度的定制化，你可以： - **选择分割模型 (`model`)**：根据图片类型，在“通用”、“轻量快速”、“人像特化”及“高锐利度边缘”等模型之间自由切换。 - **自定义输出内容 (`output`)**：默认返回一张清爽的透明背景主体图（`cutout`）。如果需要做进一步的设计处理，你也可以选择获取灰度的 alpha 蒙版（`mask`），或是直接将主体合成到指定的纯色背景上（`background`）。 - **细节精修**：提供 `threshold` (二值化去半透明) 与 `feather_px` (高斯羽化) 两种精修参数，让抠出来的边缘更自然贴合。  ## 使用须知 **互斥的图片输入**：为了防止冲突，`file`、`url` 和 `image_base64` 三种输入方式只能选择其中一种进行提交。  **输出格式限制**：如果你指定了输出图片格式为 `jpeg`，由于 JPEG 不支持透明通道，因此你必须同时将输出模式设置为 `output=background`，否则请求会报错。  **大小限制**：单张上传的图片大小上限为 16MB。
+
+        :param background_color: 合成的底色。仅在 output=background 时生效。
+        :type background_color: str
+        :param feather_px: 对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。
+        :type feather_px: int
+        :param file: 待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。
+        :type file: bytearray
+        :param image_base64: 图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。
+        :type image_base64: str
+        :param image_name: 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。
+        :type image_name: str
+        :param jpeg_quality: JPEG 压缩质量，范围 1 到 100。仅在 out_format=jpeg 时才生效。
+        :type jpeg_quality: int
+        :param model: 选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。
+        :type model: str
+        :param out_format: 期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。
+        :type out_format: str
+        :param output: 输出内容的形态。不传时默认输出 cutout。
+        :type output: str
+        :param threshold: alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。
+        :type threshold: float
+        :param url: 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。
+        :type url: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._post_image_matting_serialize(
+            background_color=background_color,
+            feather_px=feather_px,
+            file=file,
+            image_base64=image_base64,
+            image_name=image_name,
+            jpeg_quality=jpeg_quality,
+            model=model,
+            out_format=out_format,
+            output=output,
+            threshold=threshold,
+            url=url,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PostImageMatting200Response",
+            '400': "PostImageMatting400Response",
+            '413': "PostImageMatting413Response",
+            '415': "PostImageMatting415Response",
+            '502': "PostImageMatting502Response",
+            '503': "PostImageMatting503Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def post_image_matting_with_http_info(
+        self,
+        background_color: Annotated[Optional[StrictStr], Field(description="合成的底色。仅在 output=background 时生效。")] = None,
+        feather_px: Annotated[Optional[StrictInt], Field(description="对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。")] = None,
+        file: Annotated[Optional[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]]], Field(description="待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。")] = None,
+        image_base64: Annotated[Optional[StrictStr], Field(description="图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。")] = None,
+        image_name: Annotated[Optional[StrictStr], Field(description="自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。")] = None,
+        jpeg_quality: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="JPEG 压缩质量，范围 1 到 100。仅在 out_format=jpeg 时才生效。")] = None,
+        model: Annotated[Optional[StrictStr], Field(description="选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。")] = None,
+        out_format: Annotated[Optional[StrictStr], Field(description="期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。")] = None,
+        output: Annotated[Optional[StrictStr], Field(description="输出内容的形态。不传时默认输出 cutout。")] = None,
+        threshold: Annotated[Optional[Union[StrictFloat, StrictInt]], Field(description="alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。")] = None,
+        url: Annotated[Optional[StrictStr], Field(description="公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[PostImageMatting200Response]:
+        """图片抠图（背景移除）
+
+        还在用套索工具一点点抠图？或者想给应用加个一键制作证件照的功能？这个接口能帮你全自动识别图片主体，瞬间剥离复杂背景。  ## 功能概述 只需提供一张图片，接口会在云端跑强大的分割模型，并直接返回处理好的结果。接口支持高度的定制化，你可以： - **选择分割模型 (`model`)**：根据图片类型，在“通用”、“轻量快速”、“人像特化”及“高锐利度边缘”等模型之间自由切换。 - **自定义输出内容 (`output`)**：默认返回一张清爽的透明背景主体图（`cutout`）。如果需要做进一步的设计处理，你也可以选择获取灰度的 alpha 蒙版（`mask`），或是直接将主体合成到指定的纯色背景上（`background`）。 - **细节精修**：提供 `threshold` (二值化去半透明) 与 `feather_px` (高斯羽化) 两种精修参数，让抠出来的边缘更自然贴合。  ## 使用须知 **互斥的图片输入**：为了防止冲突，`file`、`url` 和 `image_base64` 三种输入方式只能选择其中一种进行提交。  **输出格式限制**：如果你指定了输出图片格式为 `jpeg`，由于 JPEG 不支持透明通道，因此你必须同时将输出模式设置为 `output=background`，否则请求会报错。  **大小限制**：单张上传的图片大小上限为 16MB。
+
+        :param background_color: 合成的底色。仅在 output=background 时生效。
+        :type background_color: str
+        :param feather_px: 对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。
+        :type feather_px: int
+        :param file: 待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。
+        :type file: bytearray
+        :param image_base64: 图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。
+        :type image_base64: str
+        :param image_name: 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。
+        :type image_name: str
+        :param jpeg_quality: JPEG 压缩质量，范围 1 到 100。仅在 out_format=jpeg 时才生效。
+        :type jpeg_quality: int
+        :param model: 选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。
+        :type model: str
+        :param out_format: 期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。
+        :type out_format: str
+        :param output: 输出内容的形态。不传时默认输出 cutout。
+        :type output: str
+        :param threshold: alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。
+        :type threshold: float
+        :param url: 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。
+        :type url: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._post_image_matting_serialize(
+            background_color=background_color,
+            feather_px=feather_px,
+            file=file,
+            image_base64=image_base64,
+            image_name=image_name,
+            jpeg_quality=jpeg_quality,
+            model=model,
+            out_format=out_format,
+            output=output,
+            threshold=threshold,
+            url=url,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PostImageMatting200Response",
+            '400': "PostImageMatting400Response",
+            '413': "PostImageMatting413Response",
+            '415': "PostImageMatting415Response",
+            '502': "PostImageMatting502Response",
+            '503': "PostImageMatting503Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def post_image_matting_without_preload_content(
+        self,
+        background_color: Annotated[Optional[StrictStr], Field(description="合成的底色。仅在 output=background 时生效。")] = None,
+        feather_px: Annotated[Optional[StrictInt], Field(description="对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。")] = None,
+        file: Annotated[Optional[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]]], Field(description="待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。")] = None,
+        image_base64: Annotated[Optional[StrictStr], Field(description="图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。")] = None,
+        image_name: Annotated[Optional[StrictStr], Field(description="自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。")] = None,
+        jpeg_quality: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="JPEG 压缩质量，范围 1 到 100。仅在 out_format=jpeg 时才生效。")] = None,
+        model: Annotated[Optional[StrictStr], Field(description="选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。")] = None,
+        out_format: Annotated[Optional[StrictStr], Field(description="期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。")] = None,
+        output: Annotated[Optional[StrictStr], Field(description="输出内容的形态。不传时默认输出 cutout。")] = None,
+        threshold: Annotated[Optional[Union[StrictFloat, StrictInt]], Field(description="alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。")] = None,
+        url: Annotated[Optional[StrictStr], Field(description="公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """图片抠图（背景移除）
+
+        还在用套索工具一点点抠图？或者想给应用加个一键制作证件照的功能？这个接口能帮你全自动识别图片主体，瞬间剥离复杂背景。  ## 功能概述 只需提供一张图片，接口会在云端跑强大的分割模型，并直接返回处理好的结果。接口支持高度的定制化，你可以： - **选择分割模型 (`model`)**：根据图片类型，在“通用”、“轻量快速”、“人像特化”及“高锐利度边缘”等模型之间自由切换。 - **自定义输出内容 (`output`)**：默认返回一张清爽的透明背景主体图（`cutout`）。如果需要做进一步的设计处理，你也可以选择获取灰度的 alpha 蒙版（`mask`），或是直接将主体合成到指定的纯色背景上（`background`）。 - **细节精修**：提供 `threshold` (二值化去半透明) 与 `feather_px` (高斯羽化) 两种精修参数，让抠出来的边缘更自然贴合。  ## 使用须知 **互斥的图片输入**：为了防止冲突，`file`、`url` 和 `image_base64` 三种输入方式只能选择其中一种进行提交。  **输出格式限制**：如果你指定了输出图片格式为 `jpeg`，由于 JPEG 不支持透明通道，因此你必须同时将输出模式设置为 `output=background`，否则请求会报错。  **大小限制**：单张上传的图片大小上限为 16MB。
+
+        :param background_color: 合成的底色。仅在 output=background 时生效。
+        :type background_color: str
+        :param feather_px: 对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。
+        :type feather_px: int
+        :param file: 待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。
+        :type file: bytearray
+        :param image_base64: 图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。
+        :type image_base64: str
+        :param image_name: 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。
+        :type image_name: str
+        :param jpeg_quality: JPEG 压缩质量，范围 1 到 100。仅在 out_format=jpeg 时才生效。
+        :type jpeg_quality: int
+        :param model: 选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。
+        :type model: str
+        :param out_format: 期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。
+        :type out_format: str
+        :param output: 输出内容的形态。不传时默认输出 cutout。
+        :type output: str
+        :param threshold: alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。
+        :type threshold: float
+        :param url: 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。
+        :type url: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._post_image_matting_serialize(
+            background_color=background_color,
+            feather_px=feather_px,
+            file=file,
+            image_base64=image_base64,
+            image_name=image_name,
+            jpeg_quality=jpeg_quality,
+            model=model,
+            out_format=out_format,
+            output=output,
+            threshold=threshold,
+            url=url,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PostImageMatting200Response",
+            '400': "PostImageMatting400Response",
+            '413': "PostImageMatting413Response",
+            '415': "PostImageMatting415Response",
+            '502': "PostImageMatting502Response",
+            '503': "PostImageMatting503Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _post_image_matting_serialize(
+        self,
+        background_color,
+        feather_px,
+        file,
+        image_base64,
+        image_name,
+        jpeg_quality,
+        model,
+        out_format,
+        output,
+        threshold,
+        url,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        if background_color is not None:
+            _form_params.append(('background_color', background_color))
+        if feather_px is not None:
+            _form_params.append(('feather_px', feather_px))
+        if file is not None:
+            _files['file'] = file
+        if image_base64 is not None:
+            _form_params.append(('image_base64', image_base64))
+        if image_name is not None:
+            _form_params.append(('image_name', image_name))
+        if jpeg_quality is not None:
+            _form_params.append(('jpeg_quality', jpeg_quality))
+        if model is not None:
+            _form_params.append(('model', model))
+        if out_format is not None:
+            _form_params.append(('out_format', out_format))
+        if output is not None:
+            _form_params.append(('output', output))
+        if threshold is not None:
+            _form_params.append(('threshold', threshold))
+        if url is not None:
+            _form_params.append(('url', url))
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'multipart/form-data'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/image/matting',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -4548,7 +5004,7 @@ class ImageApi:
         if 'Accept' not in _header_params:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
-                    'image/png', 
+                    'image/*', 
                     'application/json'
                 ]
             )

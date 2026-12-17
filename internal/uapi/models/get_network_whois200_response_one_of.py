@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -26,8 +26,9 @@ class GetNetworkWhois200ResponseOneOf(BaseModel):
     """
     ### 文本格式响应 当 `format=text` 或未指定时，`whois` 字段包含原始的WHOIS查询文本。这保留了最完整的信息，适合需要自行解析或展示原始数据的场景。
     """ # noqa: E501
+    registered: Optional[StrictBool] = Field(default=None, description="域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。")
     whois: Optional[StrictStr] = Field(default=None, description="WHOIS 原始文本，返回未经处理的原始 WHOIS 查询结果文本。")
-    __properties: ClassVar[List[str]] = ["whois"]
+    __properties: ClassVar[List[str]] = ["registered", "whois"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -80,6 +81,7 @@ class GetNetworkWhois200ResponseOneOf(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "registered": obj.get("registered"),
             "whois": obj.get("whois")
         })
         return _obj
